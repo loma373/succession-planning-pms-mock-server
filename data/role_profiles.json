@@ -1,0 +1,107 @@
+{
+  "R1": {
+    "role_id": "R1",
+    "title": "Head of Sales Operations",
+    "min_kpi": 4.0,
+    "competency_targets": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.5,
+      "Domain Expertise": 4.0,
+      "Decision Making": 3.5
+    },
+    "min_years_experience": 8,
+    "min_years_leading": 3,
+    "required_skills": [
+      "CRM Analytics",
+      "Sales Forecasting",
+      "Budgeting"
+    ],
+    "eligible_grades": [
+      "L5",
+      "L6"
+    ],
+    "weights": {
+      "kpi": 0.35,
+      "competencies": 0.3,
+      "experience": 0.15,
+      "skills": 0.1,
+      "potential": 0.1
+    },
+    "bands": {
+      "ready_now": 85,
+      "ready_soon": 65
+    }
+  },
+  "R2": {
+    "role_id": "R2",
+    "title": "Engineering Manager, Platform",
+    "min_kpi": 4.0,
+    "competency_targets": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 4.0,
+      "People Development": 4.0,
+      "Domain Expertise": 4.0,
+      "Decision Making": 3.5
+    },
+    "min_years_experience": 9,
+    "min_years_leading": 3,
+    "required_skills": [
+      "System Design",
+      "Cloud Architecture",
+      "Budgeting"
+    ],
+    "eligible_grades": [
+      "L5",
+      "L6"
+    ],
+    "weights": {
+      "kpi": 0.35,
+      "competencies": 0.3,
+      "experience": 0.15,
+      "skills": 0.1,
+      "potential": 0.1
+    },
+    "bands": {
+      "ready_now": 85,
+      "ready_soon": 65
+    }
+  },
+  "R3": {
+    "role_id": "R3",
+    "title": "Finance Controller",
+    "min_kpi": 3.9,
+    "competency_targets": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.5,
+      "Domain Expertise": 4.5,
+      "Decision Making": 4.0
+    },
+    "min_years_experience": 10,
+    "min_years_leading": 3,
+    "required_skills": [
+      "IFRS Reporting",
+      "Financial Planning",
+      "Audit Management"
+    ],
+    "eligible_grades": [
+      "L5",
+      "L6"
+    ],
+    "weights": {
+      "kpi": 0.35,
+      "competencies": 0.3,
+      "experience": 0.15,
+      "skills": 0.1,
+      "potential": 0.1
+    },
+    "bands": {
+      "ready_now": 85,
+      "ready_soon": 65
+    }
+  }
+}

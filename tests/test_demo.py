@@ -1,0 +1,114 @@
+"""Checks that the demo story holds and the API works.  Run:  python3 -m unittest discover tests"""
+
+import json
+import os
+import sys
+import tempfile
+import threading
+import unittest
+import urllib.error
+import urllib.request
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+os.environ["SN_PLANS_FILE"] = str(Path(tempfile.mkdtemp()) / "plans.json")
+os.environ["SN_API_KEY"] = "test-key"
+sys.path.insert(0, str(ROOT / "api"))
+sys.path.insert(0, str(ROOT / "scoring"))
+import server  # noqa: E402
+from score_candidates import score_candidates  # noqa: E402
+
+
+class DemoStory(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r1 = score_candidates(server.candidates_payload("R1"))
+        cls.by_name = {r["name"]: r for r in cls.r1["ranked"]}
+
+    def test_priya_is_top_interested_and_ready_in_6_12_months(self):
+        top = self.r1["shortlist"][0]
+        self.assertEqual(top["name"], "Priya Sharma")
+        self.assertEqual(top["band"], "Ready in 6-12 months")
+        self.assertEqual(top["competency_gaps"][0]["competency"], "Stakeholder Management")
+
+    def test_arjun_ready_now_but_not_interested(self):
+        arjun = self.by_name["Arjun Nair"]
+        self.assertEqual(arjun["band"], "Ready now")
+        self.assertFalse(arjun["wants_senior_role"])
+        self.assertIn("Arjun Nair", [r["name"] for r in self.r1["not_interested_but_strong"]])
+        self.assertNotIn("Arjun Nair", [r["name"] for r in self.r1["shortlist"]])
+
+    def test_meera_higher_average_but_ranks_below_priya(self):
+        meera, priya = self.by_name["Meera Iyer"], self.by_name["Priya Sharma"]
+        self.assertGreater(meera["kpi"]["average_all_years"], priya["kpi"]["average_all_years"])
+        self.assertEqual(meera["kpi"]["trend"], "falling")
+        self.assertLess(meera["fit_score"], priya["fit_score"])
+
+    def test_karan_lenient_manager_is_corrected(self):
+        k = self.by_name["Karan Malhotra"]["kpi"]
+        self.assertGreater(k["calibration_shift"], 0.5)
+        self.assertLess(k["effective_kpi"], k["effective_kpi_without_calibration"] - 0.5)
+
+    def test_finance_has_no_ready_now_successor(self):
+        self.assertEqual(score_candidates(server.candidates_payload("R3"))["ready_now_count"], 0)
+
+    def test_accepts_json_string_input(self):
+        as_string = json.dumps(server.candidates_payload("R1"))
+        self.assertEqual(score_candidates(as_string)["shortlist"][0]["name"], "Priya Sharma")
+
+
+class Api(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+        cls.base = f"http://127.0.0.1:{cls.httpd.server_address[1]}"
+        threading.Thread(target=cls.httpd.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.httpd.shutdown()
+
+    def call(self, path, body=None, key="test-key"):
+        req = urllib.request.Request(self.base + path, method="POST" if body is not None else "GET",
+                                     data=json.dumps(body).encode() if body is not None else None,
+                                     headers={"Content-Type": "application/json", **({"X-API-Key": key} if key else {})})
+        try:
+            with urllib.request.urlopen(req) as r:
+                return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read())
+
+    def test_api_key_required(self):
+        self.assertEqual(self.call("/roles", key=None)[0], 401)
+        self.assertEqual(self.call("/health", key=None)[0], 200)
+
+    def test_candidates_and_scored(self):
+        status, body = self.call("/roles/R1/candidates")
+        self.assertEqual(status, 200)
+        self.assertEqual(len(body["candidates"]), 8)
+        self.assertEqual(self.call("/roles/R1/candidates/scored")[1]["shortlist"][0]["name"], "Priya Sharma")
+
+    def test_risk(self):
+        risk = {r["role_id"]: r for r in self.call("/roles/risk")[1]}
+        self.assertTrue(risk["R3"]["at_risk"])
+        # Sales Ops is at risk too: its only ready-now person (Arjun) doesn't want the role.
+        self.assertTrue(risk["R1"]["at_risk"])
+        self.assertEqual(risk["R1"]["ready_now_but_not_interested"], ["Arjun Nair"])
+        self.assertFalse(risk["R2"]["at_risk"])
+
+    def test_plan_save_and_approve(self):
+        status, plan = self.call("/plans", {"role_id": "R1", "departing_emp_id": "E001", "candidates": ["E005"]})
+        self.assertEqual((status, plan["status"]), (201, "PENDING_HR_APPROVAL"))
+        self.assertEqual(self.call(f"/plans/{plan['plan_id']}/approve", {})[0], 400)
+        status, approved = self.call(f"/plans/{plan['plan_id']}/approve", {"approved_by": "HRBP Kavita", "comment": "Go"})
+        self.assertEqual((status, approved["status"], approved["approved_by"]), (200, "APPROVED", "HRBP Kavita"))
+        self.assertEqual(self.call("/plans?role_id=R1")[1][0]["status"], "APPROVED")
+
+    def test_unknown_ids(self):
+        self.assertEqual(self.call("/employees/E999")[0], 404)
+        self.assertEqual(self.call("/plans/P-NOPE")[0], 404)
+
+
+if __name__ == "__main__":
+    unittest.main()

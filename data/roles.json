@@ -1,0 +1,29 @@
+[
+  {
+    "role_id": "R1",
+    "title": "Head of Sales Operations",
+    "department": "Sales Operations",
+    "grade": "L7",
+    "incumbent_emp_id": "E001",
+    "criticality": "High",
+    "status": "Notice"
+  },
+  {
+    "role_id": "R2",
+    "title": "Engineering Manager, Platform",
+    "department": "Engineering",
+    "grade": "L7",
+    "incumbent_emp_id": "E013",
+    "criticality": "High",
+    "status": "Active"
+  },
+  {
+    "role_id": "R3",
+    "title": "Finance Controller",
+    "department": "Finance",
+    "grade": "L7",
+    "incumbent_emp_id": "E026",
+    "criticality": "Medium",
+    "status": "Active"
+  }
+]

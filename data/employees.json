@@ -1,0 +1,1313 @@
+[
+  {
+    "emp_id": "E001",
+    "name": "Rahul Mehta",
+    "current_role": "Head of Sales Operations",
+    "grade": "L7",
+    "department": "Sales Operations",
+    "location": "Bengaluru",
+    "date_of_joining": "2014-06-02",
+    "years_total_experience": 18,
+    "years_in_role": 6,
+    "years_leading_people": 10,
+    "team_size_managed": 12,
+    "manager_id": null,
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.5,
+      "Stakeholder Management": 4.5,
+      "Strategic Thinking": 4.5,
+      "People Development": 4.5,
+      "Domain Expertise": 4.5,
+      "Decision Making": 4.5
+    },
+    "skills": [
+      {
+        "skill": "CRM Analytics",
+        "level": "Expert"
+      },
+      {
+        "skill": "Sales Forecasting",
+        "level": "Expert"
+      },
+      {
+        "skill": "Budgeting",
+        "level": "Expert"
+      }
+    ]
+  },
+  {
+    "emp_id": "E002",
+    "name": "Anita Desai",
+    "current_role": "Senior Manager, Sales Operations",
+    "grade": "L6",
+    "department": "Sales Operations",
+    "location": "Bengaluru",
+    "date_of_joining": "2016-03-14",
+    "years_total_experience": 13,
+    "years_in_role": 4,
+    "years_leading_people": 5,
+    "team_size_managed": 5,
+    "manager_id": "E001",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": "Head of Sales Operations",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.0,
+      "People Development": 3.5,
+      "Domain Expertise": 4.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "CRM Analytics",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Sales Forecasting",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E003",
+    "name": "Sunil Kapoor",
+    "current_role": "Senior Manager, Sales Planning",
+    "grade": "L6",
+    "department": "Sales Operations",
+    "location": "Bengaluru",
+    "date_of_joining": "2017-08-21",
+    "years_total_experience": 12,
+    "years_in_role": 3,
+    "years_leading_people": 4,
+    "team_size_managed": 4,
+    "manager_id": "E001",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": "Head of Sales Operations",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Sales Forecasting",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Budgeting",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E004",
+    "name": "Arjun Nair",
+    "current_role": "Senior Manager, Key Accounts",
+    "grade": "L6",
+    "department": "Sales Operations",
+    "location": "Bengaluru",
+    "date_of_joining": "2015-01-12",
+    "years_total_experience": 11,
+    "years_in_role": 4,
+    "years_leading_people": 4,
+    "team_size_managed": 6,
+    "manager_id": "E001",
+    "potential": "High",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": false,
+    "competencies": {
+      "Leadership": 4.5,
+      "Stakeholder Management": 4.5,
+      "Strategic Thinking": 4.0,
+      "People Development": 4.0,
+      "Domain Expertise": 4.5,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "CRM Analytics",
+        "level": "Expert"
+      },
+      {
+        "skill": "Sales Forecasting",
+        "level": "Expert"
+      },
+      {
+        "skill": "Budgeting",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E005",
+    "name": "Priya Sharma",
+    "current_role": "Manager, Sales Analytics",
+    "grade": "L5",
+    "department": "Sales Operations",
+    "location": "Bengaluru",
+    "date_of_joining": "2018-07-02",
+    "years_total_experience": 9,
+    "years_in_role": 3,
+    "years_leading_people": 1,
+    "team_size_managed": 4,
+    "manager_id": "E002",
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": "Head of Sales Operations",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.5,
+      "Domain Expertise": 4.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "CRM Analytics",
+        "level": "Expert"
+      }
+    ]
+  },
+  {
+    "emp_id": "E006",
+    "name": "Meera Iyer",
+    "current_role": "Manager, Channel Operations",
+    "grade": "L5",
+    "department": "Sales Operations",
+    "location": "Bengaluru",
+    "date_of_joining": "2016-11-07",
+    "years_total_experience": 10,
+    "years_in_role": 5,
+    "years_leading_people": 3,
+    "team_size_managed": 5,
+    "manager_id": "E002",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": "Head of Sales Operations",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.5,
+      "Domain Expertise": 4.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "CRM Analytics",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Sales Forecasting",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E007",
+    "name": "Neha Gupta",
+    "current_role": "Manager, Sales Enablement",
+    "grade": "L5",
+    "department": "Sales Operations",
+    "location": "Bengaluru",
+    "date_of_joining": "2019-02-18",
+    "years_total_experience": 7,
+    "years_in_role": 2,
+    "years_leading_people": 1,
+    "team_size_managed": 3,
+    "manager_id": "E002",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": "Head of Sales Operations",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.0,
+      "People Development": 3.5,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "CRM Analytics",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E008",
+    "name": "Vikram Rao",
+    "current_role": "Senior Analyst, Sales Ops",
+    "grade": "L4",
+    "department": "Sales Operations",
+    "location": "Bengaluru",
+    "date_of_joining": "2021-05-10",
+    "years_total_experience": 5,
+    "years_in_role": 3,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E002",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 2.5,
+      "People Development": 2.5,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "CRM Analytics",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E009",
+    "name": "Karan Malhotra",
+    "current_role": "Manager, Sales Planning",
+    "grade": "L5",
+    "department": "Sales Operations",
+    "location": "Bengaluru",
+    "date_of_joining": "2019-09-02",
+    "years_total_experience": 7,
+    "years_in_role": 3,
+    "years_leading_people": 1,
+    "team_size_managed": 3,
+    "manager_id": "E003",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": "Head of Sales Operations",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.0,
+      "People Development": 3.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Sales Forecasting",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E010",
+    "name": "Deepak Joshi",
+    "current_role": "Manager, Territory Planning",
+    "grade": "L5",
+    "department": "Sales Operations",
+    "location": "Bengaluru",
+    "date_of_joining": "2018-04-16",
+    "years_total_experience": 8,
+    "years_in_role": 4,
+    "years_leading_people": 2,
+    "team_size_managed": 3,
+    "manager_id": "E003",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": "Head of Sales Operations",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.0,
+      "People Development": 3.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Sales Forecasting",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E011",
+    "name": "Sneha Kulkarni",
+    "current_role": "Senior Analyst, Planning",
+    "grade": "L4",
+    "department": "Sales Operations",
+    "location": "Bengaluru",
+    "date_of_joining": "2020-10-05",
+    "years_total_experience": 5,
+    "years_in_role": 4,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E003",
+    "potential": "Medium",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.0,
+      "People Development": 2.5,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Sales Forecasting",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E012",
+    "name": "Rohan Bhat",
+    "current_role": "Analyst, Planning",
+    "grade": "L4",
+    "department": "Sales Operations",
+    "location": "Bengaluru",
+    "date_of_joining": "2022-06-20",
+    "years_total_experience": 3,
+    "years_in_role": 3,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E003",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 2.5,
+      "Strategic Thinking": 2.5,
+      "People Development": 2.5,
+      "Domain Expertise": 3.0,
+      "Decision Making": 2.5
+    },
+    "skills": []
+  },
+  {
+    "emp_id": "E013",
+    "name": "Aditya Naidu",
+    "current_role": "Engineering Manager, Platform",
+    "grade": "L7",
+    "department": "Engineering",
+    "location": "Pune",
+    "date_of_joining": "2013-04-01",
+    "years_total_experience": 17,
+    "years_in_role": 5,
+    "years_leading_people": 9,
+    "team_size_managed": 12,
+    "manager_id": null,
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.5,
+      "Stakeholder Management": 4.5,
+      "Strategic Thinking": 4.5,
+      "People Development": 4.5,
+      "Domain Expertise": 4.5,
+      "Decision Making": 4.5
+    },
+    "skills": [
+      {
+        "skill": "System Design",
+        "level": "Expert"
+      },
+      {
+        "skill": "Cloud Architecture",
+        "level": "Expert"
+      },
+      {
+        "skill": "Budgeting",
+        "level": "Expert"
+      }
+    ]
+  },
+  {
+    "emp_id": "E014",
+    "name": "Kavya Reddy",
+    "current_role": "Senior Manager, Engineering",
+    "grade": "L6",
+    "department": "Engineering",
+    "location": "Pune",
+    "date_of_joining": "2015-03-01",
+    "years_total_experience": 13,
+    "years_in_role": 4,
+    "years_leading_people": 4,
+    "team_size_managed": 7,
+    "manager_id": "E013",
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": "Engineering Manager, Platform",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 4.5,
+      "Strategic Thinking": 4.5,
+      "People Development": 4.5,
+      "Domain Expertise": 3.5,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "Cloud Architecture",
+        "level": "Advanced"
+      },
+      {
+        "skill": "System Design",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E015",
+    "name": "Ishaan Verma",
+    "current_role": "Senior Manager, Engineering",
+    "grade": "L6",
+    "department": "Engineering",
+    "location": "Pune",
+    "date_of_joining": "2016-04-01",
+    "years_total_experience": 12,
+    "years_in_role": 5,
+    "years_leading_people": 5,
+    "team_size_managed": 7,
+    "manager_id": "E013",
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": "Engineering Manager, Platform",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 4.0,
+      "People Development": 3.5,
+      "Domain Expertise": 4.0,
+      "Decision Making": 4.5
+    },
+    "skills": [
+      {
+        "skill": "System Design",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Budgeting",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E016",
+    "name": "Pooja Hegde",
+    "current_role": "Manager, Engineering",
+    "grade": "L5",
+    "department": "Engineering",
+    "location": "Pune",
+    "date_of_joining": "2018-09-15",
+    "years_total_experience": 9,
+    "years_in_role": 2,
+    "years_leading_people": 1,
+    "team_size_managed": 4,
+    "manager_id": "E014",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": "Engineering Manager, Platform",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.0,
+      "People Development": 3.0,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "System Design",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Cloud Architecture",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E017",
+    "name": "Siddharth Pillai",
+    "current_role": "Manager, Engineering",
+    "grade": "L5",
+    "department": "Engineering",
+    "location": "Pune",
+    "date_of_joining": "2019-07-15",
+    "years_total_experience": 10,
+    "years_in_role": 3,
+    "years_leading_people": 2,
+    "team_size_managed": 4,
+    "manager_id": "E015",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": "Engineering Manager, Platform",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.0,
+      "People Development": 4.0,
+      "Domain Expertise": 2.5,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Budgeting",
+        "level": "Advanced"
+      },
+      {
+        "skill": "System Design",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E018",
+    "name": "Ananya Saxena",
+    "current_role": "Manager, Engineering",
+    "grade": "L5",
+    "department": "Engineering",
+    "location": "Pune",
+    "date_of_joining": "2018-01-15",
+    "years_total_experience": 9,
+    "years_in_role": 2,
+    "years_leading_people": 2,
+    "team_size_managed": 4,
+    "manager_id": "E014",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": "Engineering Manager, Platform",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 4.0,
+      "People Development": 2.5,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Budgeting",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E019",
+    "name": "Rajesh Menon",
+    "current_role": "Manager, Engineering",
+    "grade": "L5",
+    "department": "Engineering",
+    "location": "Bengaluru",
+    "date_of_joining": "2020-05-15",
+    "years_total_experience": 5,
+    "years_in_role": 3,
+    "years_leading_people": 2,
+    "team_size_managed": 5,
+    "manager_id": "E015",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": "Engineering Manager, Platform",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 4.0,
+      "People Development": 3.5,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "System Design",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E020",
+    "name": "Divya Banerjee",
+    "current_role": "Manager, Engineering",
+    "grade": "L5",
+    "department": "Engineering",
+    "location": "Bengaluru",
+    "date_of_joining": "2019-01-15",
+    "years_total_experience": 10,
+    "years_in_role": 4,
+    "years_leading_people": 3,
+    "team_size_managed": 5,
+    "manager_id": "E014",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": "Engineering Manager, Platform",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.5,
+      "Domain Expertise": 2.5,
+      "Decision Making": 2.5
+    },
+    "skills": [
+      {
+        "skill": "Budgeting",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E021",
+    "name": "Manish Pillai",
+    "current_role": "Senior Specialist, Engineering",
+    "grade": "L4",
+    "department": "Engineering",
+    "location": "Bengaluru",
+    "date_of_joining": "2019-07-15",
+    "years_total_experience": 6,
+    "years_in_role": 3,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E015",
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": "Engineering Manager, Platform",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 2.5,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.5,
+      "Domain Expertise": 2.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Budgeting",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E022",
+    "name": "Shreya Banerjee",
+    "current_role": "Senior Specialist, Engineering",
+    "grade": "L4",
+    "department": "Engineering",
+    "location": "Bengaluru",
+    "date_of_joining": "2020-04-15",
+    "years_total_experience": 4,
+    "years_in_role": 2,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E014",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": "Engineering Manager, Platform",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 2.5,
+      "People Development": 3.0,
+      "Domain Expertise": 3.0,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "Cloud Architecture",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E023",
+    "name": "Gaurav Agarwal",
+    "current_role": "Senior Specialist, Engineering",
+    "grade": "L4",
+    "department": "Engineering",
+    "location": "Pune",
+    "date_of_joining": "2019-01-15",
+    "years_total_experience": 5,
+    "years_in_role": 2,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E015",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": "Engineering Manager, Platform",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 2.5,
+      "Domain Expertise": 2.5,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Budgeting",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E024",
+    "name": "Lakshmi Dutta",
+    "current_role": "Senior Specialist, Engineering",
+    "grade": "L4",
+    "department": "Engineering",
+    "location": "Bengaluru",
+    "date_of_joining": "2018-08-15",
+    "years_total_experience": 4,
+    "years_in_role": 3,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E014",
+    "potential": "Medium",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.0,
+      "People Development": 2.5,
+      "Domain Expertise": 3.0,
+      "Decision Making": 2.5
+    },
+    "skills": [
+      {
+        "skill": "Budgeting",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Cloud Architecture",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E025",
+    "name": "Nikhil Shetty",
+    "current_role": "Senior Specialist, Engineering",
+    "grade": "L4",
+    "department": "Engineering",
+    "location": "Pune",
+    "date_of_joining": "2020-07-15",
+    "years_total_experience": 3,
+    "years_in_role": 4,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E015",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": "Engineering Manager, Platform",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 2.5,
+      "People Development": 3.0,
+      "Domain Expertise": 2.5,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Cloud Architecture",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "System Design",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E026",
+    "name": "Ritu Agarwal",
+    "current_role": "Finance Controller",
+    "grade": "L7",
+    "department": "Finance",
+    "location": "Mumbai",
+    "date_of_joining": "2013-04-01",
+    "years_total_experience": 17,
+    "years_in_role": 5,
+    "years_leading_people": 9,
+    "team_size_managed": 12,
+    "manager_id": null,
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.5,
+      "Stakeholder Management": 4.5,
+      "Strategic Thinking": 4.5,
+      "People Development": 4.5,
+      "Domain Expertise": 4.5,
+      "Decision Making": 4.5
+    },
+    "skills": [
+      {
+        "skill": "IFRS Reporting",
+        "level": "Expert"
+      },
+      {
+        "skill": "Financial Planning",
+        "level": "Expert"
+      },
+      {
+        "skill": "Audit Management",
+        "level": "Expert"
+      }
+    ]
+  },
+  {
+    "emp_id": "E027",
+    "name": "Harish Dutta",
+    "current_role": "Senior Manager, Finance",
+    "grade": "L6",
+    "department": "Finance",
+    "location": "Bengaluru",
+    "date_of_joining": "2015-03-01",
+    "years_total_experience": 12,
+    "years_in_role": 4,
+    "years_leading_people": 3,
+    "team_size_managed": 6,
+    "manager_id": "E026",
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": "Finance Controller",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 4.5,
+      "Strategic Thinking": 3.5,
+      "People Development": 4.5,
+      "Domain Expertise": 3.5,
+      "Decision Making": 4.5
+    },
+    "skills": [
+      {
+        "skill": "IFRS Reporting",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Financial Planning",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E028",
+    "name": "Tanvi Sinha",
+    "current_role": "Senior Manager, Finance",
+    "grade": "L6",
+    "department": "Finance",
+    "location": "Mumbai",
+    "date_of_joining": "2016-04-01",
+    "years_total_experience": 13,
+    "years_in_role": 5,
+    "years_leading_people": 5,
+    "team_size_managed": 5,
+    "manager_id": "E026",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": "Finance Controller",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 4.0,
+      "People Development": 3.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 4.5
+    },
+    "skills": [
+      {
+        "skill": "Audit Management",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Financial Planning",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E029",
+    "name": "Varun Hegde",
+    "current_role": "Manager, Finance",
+    "grade": "L5",
+    "department": "Finance",
+    "location": "Mumbai",
+    "date_of_joining": "2020-02-15",
+    "years_total_experience": 5,
+    "years_in_role": 2,
+    "years_leading_people": 2,
+    "team_size_managed": 2,
+    "manager_id": "E027",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": "Finance Controller",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.0,
+      "People Development": 4.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Financial Planning",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E030",
+    "name": "Swati Sinha",
+    "current_role": "Manager, Finance",
+    "grade": "L5",
+    "department": "Finance",
+    "location": "Mumbai",
+    "date_of_joining": "2020-07-15",
+    "years_total_experience": 9,
+    "years_in_role": 2,
+    "years_leading_people": 3,
+    "team_size_managed": 4,
+    "manager_id": "E028",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": "Finance Controller",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 2.5,
+      "People Development": 3.5,
+      "Domain Expertise": 4.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Audit Management",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "IFRS Reporting",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E031",
+    "name": "Abhishek Reddy",
+    "current_role": "Manager, Finance",
+    "grade": "L5",
+    "department": "Finance",
+    "location": "Mumbai",
+    "date_of_joining": "2018-08-15",
+    "years_total_experience": 9,
+    "years_in_role": 3,
+    "years_leading_people": 3,
+    "team_size_managed": 2,
+    "manager_id": "E027",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": "Finance Controller",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 2.5,
+      "People Development": 4.0,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Financial Planning",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E032",
+    "name": "Nandini Krishnan",
+    "current_role": "Manager, Finance",
+    "grade": "L5",
+    "department": "Finance",
+    "location": "Mumbai",
+    "date_of_joining": "2019-03-15",
+    "years_total_experience": 7,
+    "years_in_role": 1,
+    "years_leading_people": 1,
+    "team_size_managed": 2,
+    "manager_id": "E028",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": "Finance Controller",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.0,
+      "People Development": 3.5,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Audit Management",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "IFRS Reporting",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E033",
+    "name": "Kunal Krishnan",
+    "current_role": "Manager, Finance",
+    "grade": "L5",
+    "department": "Finance",
+    "location": "Mumbai",
+    "date_of_joining": "2018-04-15",
+    "years_total_experience": 7,
+    "years_in_role": 1,
+    "years_leading_people": 3,
+    "team_size_managed": 3,
+    "manager_id": "E027",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": "Finance Controller",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.0,
+      "People Development": 4.0,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Audit Management",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Financial Planning",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E034",
+    "name": "Aparna Verma",
+    "current_role": "Senior Specialist, Finance",
+    "grade": "L4",
+    "department": "Finance",
+    "location": "Mumbai",
+    "date_of_joining": "2019-08-15",
+    "years_total_experience": 5,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E028",
+    "potential": "Medium",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.5,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Financial Planning",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Audit Management",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E035",
+    "name": "Mohit Saxena",
+    "current_role": "Senior Specialist, Finance",
+    "grade": "L4",
+    "department": "Finance",
+    "location": "Mumbai",
+    "date_of_joining": "2019-07-15",
+    "years_total_experience": 4,
+    "years_in_role": 4,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E027",
+    "potential": "High",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.5,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Financial Planning",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E036",
+    "name": "Pallavi Chopra",
+    "current_role": "Senior Specialist, Finance",
+    "grade": "L4",
+    "department": "Finance",
+    "location": "Bengaluru",
+    "date_of_joining": "2018-01-15",
+    "years_total_experience": 3,
+    "years_in_role": 2,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E028",
+    "potential": "Medium",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.0,
+      "Domain Expertise": 3.0,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "IFRS Reporting",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E037",
+    "name": "Sameer Menon",
+    "current_role": "Senior Specialist, Finance",
+    "grade": "L4",
+    "department": "Finance",
+    "location": "Mumbai",
+    "date_of_joining": "2019-05-15",
+    "years_total_experience": 3,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E027",
+    "potential": "Low",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 4.0,
+      "People Development": 3.0,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Financial Planning",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Audit Management",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E038",
+    "name": "Bhavna Naidu",
+    "current_role": "Senior Specialist, Finance",
+    "grade": "L4",
+    "department": "Finance",
+    "location": "Mumbai",
+    "date_of_joining": "2018-01-15",
+    "years_total_experience": 4,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E028",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": "Finance Controller",
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 2.5,
+      "People Development": 3.5,
+      "Domain Expertise": 2.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "IFRS Reporting",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Audit Management",
+        "level": "Intermediate"
+      }
+    ]
+  }
+]

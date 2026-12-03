@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: succession-navigator-pms
+    runtime: python
+    buildCommand: "echo no build needed"
+    startCommand: "python3 api/server.py"
+    envVars:
+      - key: SN_API_KEY
+        generateValue: true

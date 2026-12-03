@@ -1,0 +1,236 @@
+[
+  {
+    "id": "C01",
+    "title": "Influencing Without Authority",
+    "builds": "Stakeholder Management",
+    "level": "Intermediate",
+    "duration_weeks": 4,
+    "format": "Virtual cohort",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C02",
+    "title": "Executive Stakeholder Management",
+    "builds": "Stakeholder Management",
+    "level": "Advanced",
+    "duration_weeks": 6,
+    "format": "Classroom + coaching",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C03",
+    "title": "Leading Leaders",
+    "builds": "Leadership",
+    "level": "Advanced",
+    "duration_weeks": 8,
+    "format": "Blended",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C04",
+    "title": "First-Time People Manager",
+    "builds": "Leadership",
+    "level": "Foundation",
+    "duration_weeks": 4,
+    "format": "Virtual cohort",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C05",
+    "title": "Strategic Thinking for Managers",
+    "builds": "Strategic Thinking",
+    "level": "Intermediate",
+    "duration_weeks": 5,
+    "format": "Blended",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C06",
+    "title": "Business Strategy Simulation",
+    "builds": "Strategic Thinking",
+    "level": "Advanced",
+    "duration_weeks": 3,
+    "format": "Workshop",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C07",
+    "title": "Coaching Skills for Leaders",
+    "builds": "People Development",
+    "level": "Intermediate",
+    "duration_weeks": 4,
+    "format": "Virtual cohort",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C08",
+    "title": "Building High-Performing Teams",
+    "builds": "People Development",
+    "level": "Advanced",
+    "duration_weeks": 6,
+    "format": "Blended",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C09",
+    "title": "Data-Driven Decision Making",
+    "builds": "Decision Making",
+    "level": "Intermediate",
+    "duration_weeks": 3,
+    "format": "Self-paced",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C10",
+    "title": "Decision Making Under Uncertainty",
+    "builds": "Decision Making",
+    "level": "Advanced",
+    "duration_weeks": 4,
+    "format": "Workshop",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C11",
+    "title": "Budgeting and Financial Acumen for Managers",
+    "builds": "Budgeting",
+    "level": "Intermediate",
+    "duration_weeks": 4,
+    "format": "Self-paced",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C12",
+    "title": "Advanced Sales Forecasting",
+    "builds": "Sales Forecasting",
+    "level": "Advanced",
+    "duration_weeks": 4,
+    "format": "Self-paced",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C13",
+    "title": "CRM Analytics Masterclass",
+    "builds": "CRM Analytics",
+    "level": "Advanced",
+    "duration_weeks": 3,
+    "format": "Self-paced",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C14",
+    "title": "Executive Presence and Communication",
+    "builds": "Stakeholder Management",
+    "level": "Advanced",
+    "duration_weeks": 4,
+    "format": "Coaching",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C15",
+    "title": "Managing Managers",
+    "builds": "Leadership",
+    "level": "Intermediate",
+    "duration_weeks": 5,
+    "format": "Blended",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C16",
+    "title": "Cloud Architecture Leadership",
+    "builds": "Cloud Architecture",
+    "level": "Advanced",
+    "duration_weeks": 6,
+    "format": "Blended",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C17",
+    "title": "System Design at Scale",
+    "builds": "System Design",
+    "level": "Advanced",
+    "duration_weeks": 6,
+    "format": "Workshop",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C18",
+    "title": "IFRS Update for Controllers",
+    "builds": "IFRS Reporting",
+    "level": "Advanced",
+    "duration_weeks": 3,
+    "format": "Classroom",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "C19",
+    "title": "Audit Readiness and Controls",
+    "builds": "Audit Management",
+    "level": "Advanced",
+    "duration_weeks": 4,
+    "format": "Classroom",
+    "type": "10 - formal learning"
+  },
+  {
+    "id": "M01",
+    "title": "Mentoring by the Outgoing Role Holder",
+    "builds": "Leadership",
+    "level": "Advanced",
+    "duration_weeks": 12,
+    "format": "1:1 weekly during notice period",
+    "type": "20 - learning from others"
+  },
+  {
+    "id": "M02",
+    "title": "Executive Sponsor Mentoring",
+    "builds": "Strategic Thinking",
+    "level": "Advanced",
+    "duration_weeks": 12,
+    "format": "1:1 fortnightly",
+    "type": "20 - learning from others"
+  },
+  {
+    "id": "M03",
+    "title": "Peer Learning Circle for New Leaders",
+    "builds": "People Development",
+    "level": "Intermediate",
+    "duration_weeks": 8,
+    "format": "Group, fortnightly",
+    "type": "20 - learning from others"
+  },
+  {
+    "id": "S01",
+    "title": "Lead the Quarterly Business Review",
+    "builds": "Stakeholder Management",
+    "level": "Advanced",
+    "duration_weeks": 12,
+    "format": "Stretch assignment",
+    "type": "70 - on-the-job experience"
+  },
+  {
+    "id": "S02",
+    "title": "Own the Annual Budget Draft",
+    "builds": "Budgeting",
+    "level": "Advanced",
+    "duration_weeks": 8,
+    "format": "Stretch assignment",
+    "type": "70 - on-the-job experience"
+  },
+  {
+    "id": "S03",
+    "title": "Acting Head During Leave Cover",
+    "builds": "Leadership",
+    "level": "Advanced",
+    "duration_weeks": 4,
+    "format": "Stretch assignment",
+    "type": "70 - on-the-job experience"
+  },
+  {
+    "id": "S04",
+    "title": "Own a Key Client Account Escalation",
+    "builds": "Decision Making",
+    "level": "Advanced",
+    "duration_weeks": 8,
+    "format": "Stretch assignment",
+    "type": "70 - on-the-job experience"
+  }
+]
