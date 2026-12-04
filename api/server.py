@@ -37,7 +37,7 @@ import uuid
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlencode, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scoring"))
@@ -259,6 +259,14 @@ class Handler(BaseHTTPRequestHandler):
         for key, values in parse_qs(url.query).items():
             if values and values[0].strip() and not _filled(body.get(key)):
                 body[key] = values[0]
+        # Purple Fabric API tools only send static query parameters, so the read endpoints also accept
+        # POST with the values in a JSON body, e.g. POST /candidates/scored {"role_id": "R2"}.
+        if parts in (["profile"], ["candidates"], ["candidates", "scored"], ["ninebox"], ["employee"],
+                     ["risk"], ["plans", "list"]):
+            args = {k: str(v) for k, v in body.items() if k in ("role_id", "emp_id", "name") and _filled(v)}
+            route = "/plans" if parts == ["plans", "list"] else url.path
+            self.path = route + ("?" + urlencode(args) if args else "")
+            return self.do_GET()
         with _lock:
             plans = _read_plans()
             if parts == ["plans"]:

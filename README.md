@@ -16,7 +16,7 @@ tests/test_demo.py        checks the demo story and every endpoint
 ```bash
 python3 data/build_data.py          # only needed if you change the data
 python3 docs/build_docs.py          # only needed if you change the documents
-python3 -m unittest discover tests  # 11 tests
+python3 -m unittest discover tests  # 21 tests
 SN_API_KEY=pick-a-secret python3 api/server.py   # http://localhost:8080
 ```
 
@@ -38,21 +38,23 @@ Always set `SN_API_KEY` when the URL is public, and add the header `X-API-Key: <
 ### API tools (Tools → Create Tool → API; one call per tool)
 
 Base URL: `https://succession-navigator-pms.onrender.com` · Header on every tool: `X-API-Key: <key>`.
-URLs use query parameters, so no path templating is needed. `role_id` accepts `R1`, `R2`, `R3` or the role title.
+Purple Fabric API tools only send **static** query parameters ("dynamic parameters are not yet supported"),
+so every tool that needs a value uses **POST with a JSON body**. Leave the Parameters section empty.
+`role_id` accepts `R1`, `R2`, `R3` or the role title.
 
-| Tool name | Method | URL | Parameters / body |
+| Tool name | Method | URL | JSON body (sample schema) |
 |---|---|---|---|
-| get_role_profile | GET | `/profile` | query `role_id` |
-| get_candidates | GET | `/candidates` | query `role_id` (input for score_candidates) |
-| get_scored_candidates | GET | `/candidates/scored` | query `role_id` |
-| get_employee | GET | `/employee` | query `emp_id` or `name` |
+| get_role_profile | POST | `/profile` | `{"role_id": "R2"}` |
+| get_candidates | POST | `/candidates` | `{"role_id": "R2"}` (input for score_candidates) |
+| get_scored_candidates | POST | `/candidates/scored` | `{"role_id": "R2"}` |
+| get_employee | POST | `/employee` | `{"emp_id": "E005", "name": ""}` |
 | get_key_role_risk | GET | `/risk` | none |
-| get_nine_box | GET | `/ninebox` | query `role_id` (9-box grid: performance × potential) |
-| save_succession_plan | POST | `/plans` | JSON body: `role_id`, `departing_emp_id`, `candidates`, `development_plans` |
-| get_succession_plans | GET | `/plans` | query `role_id` (newest first) |
-| approve_plan | POST | `/plans/approve` | JSON body: `plan_id` or `role_id` (approves the newest pending plan), `approved_by`, `comment` |
+| get_nine_box | POST | `/ninebox` | `{"role_id": "R2"}` (9-box grid: performance × potential) |
+| save_succession_plan | POST | `/plans` | `{"role_id": "", "departing_emp_id": "", "candidates": "", "development_plans": ""}` |
+| get_succession_plans | POST | `/plans/list` | `{"role_id": "R1"}` (newest first) |
+| approve_plan | POST | `/plans/approve` | `{"plan_id": "", "role_id": "R1", "approved_by": "", "comment": ""}` |
 
-The path-style URLs in `api/server.py` still work too.
+The GET query-parameter and path-style URLs still work for curl.
 
 Reset saved plans before the demo (don't add this as a Purple Fabric tool):
 

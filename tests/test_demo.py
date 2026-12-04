@@ -144,6 +144,16 @@ class Api(unittest.TestCase):
         grid = self.call("/ninebox?role_id=R1")[1]
         self.assertIn("Priya Sharma", next(v for k, v in grid["grid"].items() if k.startswith("9 ")))
 
+    def test_read_endpoints_accept_post_body(self):
+        body = self.call("/candidates/scored", {"role_id": "R2"})[1]
+        self.assertEqual((body["role_id"], body["shortlist"][0]["name"]), ("R2", "Ishaan Verma"))
+        self.assertEqual(self.call("/ninebox", {"role_id": "Finance Controller"})[1]["role_id"], "R3")
+        self.assertEqual(self.call("/profile", {"role_id": "R2"})[1]["role_id"], "R2")
+        self.assertEqual(self.call("/employee", {"emp_id": "E013"})[1]["name"], "Aditya Naidu")
+        self.assertEqual(len(self.call("/risk", {})[1]), 3)
+        self.assertEqual(self.call("/plans/list", {"role_id": "R3"})[0], 200)
+        self.assertEqual(self.call("/candidates/scored", {"role_id": ""})[0], 400)
+
     def test_approve_by_role_without_plan_id(self):
         _, plan = self.call("/plans", {"role_id": "Engineering Manager, Platform", "candidates": []})
         self.assertEqual(plan["role_id"], "R2")
