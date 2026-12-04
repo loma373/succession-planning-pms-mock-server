@@ -16,7 +16,7 @@ tests/test_demo.py        checks the demo story and every endpoint
 ```bash
 python3 data/build_data.py          # only needed if you change the data
 python3 docs/build_docs.py          # only needed if you change the documents
-python3 -m unittest discover tests  # 23 tests
+python3 -m unittest discover tests  # 26 tests
 SN_API_KEY=pick-a-secret python3 api/server.py   # http://localhost:8080
 ```
 
@@ -62,6 +62,26 @@ Reset saved plans before the demo (don't add this as a Purple Fabric tool):
 ```bash
 curl -X DELETE -H "X-API-Key: $SN_API_KEY" https://succession-navigator-pms.onrender.com/plans
 ```
+
+### Debugging what Purple Fabric sends
+
+The server keeps the last 30 requests in memory (not `/health` or the debug endpoint itself): time, method,
+full path with query string, every header (the `X-API-Key` value shown as `***`), the raw body (first 4000
+characters), the role ID it used, and the response status. Each one is also logged to stderr as a line
+starting `REQUEST {...}` (body cut to 500 characters), so it shows in the Render logs.
+
+```bash
+# 1. Clear the buffer
+curl -X DELETE -H "X-API-Key: $SN_API_KEY" https://succession-navigator-pms.onrender.com/debug/requests
+# 2. Run the agent in Purple Fabric (e.g. ask about R3), then see exactly what arrived, newest first
+curl -s -H "X-API-Key: $SN_API_KEY" https://succession-navigator-pms.onrender.com/debug/requests | python3 -m json.tool
+```
+
+Look for the agent's value (e.g. `R3`) in `path`, `headers` and `body`. The read endpoints also find
+`role_id`, `emp_id`, `name` and `department` inside a wrapper such as `{"input": {"role_id": "R3"}}`,
+`{"parameters": {...}}`, `{"args": {...}}`, `{"body": {...}}` or a JSON string in `text`/`body`/`input`.
+A top-level value still wins over a nested one, and the body wins over the query string.
+The buffer is in memory only, so it empties when Render restarts the service.
 
 Role IDs: `R1` Head of Sales Operations (holder resigning), `R2` Engineering Manager Platform, `R3` Finance Controller.
 

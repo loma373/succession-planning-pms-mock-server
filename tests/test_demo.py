@@ -203,6 +203,47 @@ class Api(unittest.TestCase):
             self.assertGreater(json.loads(r.read())["deleted"], 0)
         self.assertEqual(self.call("/plans")[1], [])
 
+    def debug_requests(self, method="GET", key="test-key"):
+        req = urllib.request.Request(self.base + "/debug/requests", method=method,
+                                     headers={"X-API-Key": key} if key else {})
+        try:
+            with urllib.request.urlopen(req) as r:
+                return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read())
+
+    def test_debug_buffer_records_request_with_key_redacted(self):
+        self.assertEqual(self.debug_requests(key=None)[0], 401)
+        self.call("/candidates/scored?probe=1", {"role_id": "R2", "marker": "debug-test"})
+        status, data = self.debug_requests()
+        self.assertEqual(status, 200)
+        latest = data["requests"][0]
+        self.assertEqual((latest["method"], latest["path"]), ("POST", "/candidates/scored?probe=1"))
+        self.assertIn("debug-test", latest["body"])
+        self.assertEqual(latest["resolved_role_id"], "R2")
+        self.assertEqual(latest["status"], 200)
+        key_header = next(v for k, v in latest["headers"].items() if k.lower() == "x-api-key")
+        self.assertEqual(key_header, "***")
+        self.assertNotIn("test-key", json.dumps(data))
+        # The debug endpoint and /health don't record themselves.
+        self.assertFalse(any(r["path"].startswith(("/debug", "/health")) for r in data["requests"]))
+
+    def test_debug_buffer_delete_clears(self):
+        self.call("/roles")
+        status, cleared = self.debug_requests("DELETE")
+        self.assertEqual(status, 200)
+        self.assertGreater(cleared["cleared"], 0)
+        self.assertEqual(self.debug_requests()[1]["count"], 0)
+
+    def test_nested_body_role_id(self):
+        self.assertEqual(self.call("/candidates/scored", {"input": {"role_id": "R3"}})[1]["role_id"], "R3")
+        self.assertEqual(self.call("/profile", {"parameters": {"role_id": "R2"}})[1]["role_id"], "R2")
+        self.assertEqual(self.call("/ninebox", {"body": json.dumps({"role_id": "R3"})})[1]["role_id"], "R3")
+        self.assertEqual(self.call("/employee", {"args": {"emp_id": "E005"}})[1]["name"], "Priya Sharma")
+        # Flat body still wins over a nested value, and the body wins over the query string.
+        self.assertEqual(self.call("/profile", {"role_id": "R1", "input": {"role_id": "R3"}})[1]["role_id"], "R1")
+        self.assertEqual(self.call("/profile?role_id=R1", {"input": {"role_id": "R3"}})[1]["role_id"], "R3")
+
     def test_unknown_ids(self):
         self.assertEqual(self.call("/employees/E999")[0], 404)
         self.assertEqual(self.call("/plans/P-NOPE")[0], 404)

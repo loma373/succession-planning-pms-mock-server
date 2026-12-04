@@ -27,6 +27,10 @@ Query-parameter versions (use these in Purple Fabric API tools; role_id accepts 
   GET  /risk
   GET  /ninebox?role_id=R1                 9-box grid of the role's candidate pool
   POST /plans/approve                      {"plan_id": "..." or "role_id": "R1", "approved_by": "...", "comment": "..."}
+
+Debugging (needs X-API-Key like everything else)
+  GET    /debug/requests                   last 30 requests received (newest first): path, headers, raw body
+  DELETE /debug/requests                   clear that buffer
 """
 
 import json
@@ -34,10 +38,11 @@ import os
 import sys
 import threading
 import uuid
+from collections import deque
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlencode, urlparse
+from urllib.parse import parse_qs, parse_qsl, urlencode, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scoring"))
@@ -47,6 +52,22 @@ DATA = ROOT / "data"
 PLANS_FILE = Path(os.environ.get("SN_PLANS_FILE", DATA / "plans.json"))
 API_KEY = os.environ.get("SN_API_KEY")
 _lock = threading.Lock()
+
+# Recent requests, for finding out exactly what a caller (e.g. Purple Fabric) sends. See /debug/requests.
+DEBUG_MAX = 30
+DEBUG_BODY_LIMIT = 4000
+DEBUG_LOG_BODY_LIMIT = 500
+DEBUG_SKIP_PATHS = ("/health", "/debug/requests")
+_debug_requests = deque(maxlen=DEBUG_MAX)
+_debug_lock = threading.Lock()
+
+# The read endpoints that accept POST with values in the body, and the keys they read.
+READ_ROUTES = (["profile"], ["candidates"], ["candidates", "scored"], ["ninebox"], ["employee"],
+               ["risk"], ["plans", "list"], ["roles", "high-risk"], ["high-risk"])
+READ_KEYS = ("role_id", "emp_id", "name", "department")
+# Wrapper keys some tools put the real arguments under, e.g. {"input": {"role_id": "R3"}}.
+NESTED_KEYS = ("body", "input", "inputs", "parameters", "params", "args", "arguments", "data", "payload",
+               "query", "text", "json", "request")
 
 
 def _load(name):
@@ -180,6 +201,56 @@ def _filled(value):
     return True
 
 
+def _parse_loose(value):
+    """A dict from a dict, a JSON string (possibly JSON inside a JSON string) or a form-encoded string; else None."""
+    for _ in range(3):
+        if isinstance(value, dict):
+            return value
+        if not isinstance(value, str) or not value.strip():
+            return None
+        text = value.strip()
+        try:
+            value = json.loads(text)
+            continue
+        except json.JSONDecodeError:
+            pass
+        if "=" in text and not text.startswith("{"):
+            pairs = parse_qsl(text, keep_blank_values=True)
+            return dict(pairs) if pairs else None
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def _find_nested(body, key, depth=0):
+    """Look for a filled `key` inside the usual wrapper fields (body/input/parameters/args/text/...)."""
+    if depth > 3 or not isinstance(body, dict):
+        return None
+    for wrapper in NESTED_KEYS:
+        inner = _parse_loose(body.get(wrapper))
+        if not inner:
+            continue
+        if _filled(inner.get(key)) and not isinstance(inner.get(key), (dict, list)):
+            return inner[key]
+        found = _find_nested(inner, key, depth + 1)
+        if found is not None:
+            return found
+    return None
+
+
+def lift_nested_args(body):
+    """Fill missing top-level role_id/emp_id/name/department from nested wrappers. Flat values always win."""
+    for key in READ_KEYS:
+        if not _filled(body.get(key)):
+            found = _find_nested(body, key)
+            if found is not None:
+                body[key] = found
+    return body
+
+
+def _redacted_headers(headers):
+    return {k: ("***" if k.lower() == "x-api-key" else v) for k, v in headers.items()}
+
+
 def _read_plans():
     if PLANS_FILE.exists():
         return json.loads(PLANS_FILE.read_text())
@@ -197,7 +268,39 @@ def _now():
 class Handler(BaseHTTPRequestHandler):
     server_version = "SuccessionNavigatorMockPMS/1.0"
 
+    def _capture(self):
+        """Read the raw body once and record the request in the debug buffer (except /health and /debug)."""
+        if getattr(self, "_captured", False):
+            return
+        self._captured = True
+        length = int(self.headers.get("Content-Length") or 0)
+        self._raw_body = self.rfile.read(length) if length else b""
+        path_only = urlparse(self.path).path.rstrip("/") or "/"
+        if path_only in DEBUG_SKIP_PATHS:
+            self._debug_entry = None
+            return
+        self._debug_entry = {
+            "time": _now(), "method": self.command, "path": self.path,
+            "client": self.client_address[0] if self.client_address else None,
+            "headers": _redacted_headers(self.headers),
+            "body": self._raw_body.decode(errors="replace")[:DEBUG_BODY_LIMIT],
+            "body_length": len(self._raw_body),
+            "resolved_role_id": None, "status": None,
+        }
+        with _debug_lock:
+            _debug_requests.append(self._debug_entry)
+
+    def _note_role(self, rid):
+        entry = getattr(self, "_debug_entry", None)
+        if entry is not None:
+            entry["resolved_role_id"] = rid
+
     def _send(self, status, body):
+        entry = getattr(self, "_debug_entry", None)
+        if entry is not None and entry["status"] is None:
+            entry["status"] = status
+            summary = {**entry, "body": entry["body"][:DEBUG_LOG_BODY_LIMIT]}
+            sys.stderr.write("REQUEST " + json.dumps(summary) + "\n")
         payload = json.dumps(body, indent=2).encode()
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
@@ -214,17 +317,22 @@ class Handler(BaseHTTPRequestHandler):
         return False
 
     def _body(self):
-        length = int(self.headers.get("Content-Length") or 0)
-        if not length:
+        self._capture()
+        raw = self._raw_body
+        if not raw:
             return {}
-        raw = self.rfile.read(length)
         try:
-            return json.loads(raw)
+            body = json.loads(raw)
         except json.JSONDecodeError:
             # Some tools send the JSON as a string inside a field; accept plain text too.
             return {"text": raw.decode(errors="replace")}
+        if isinstance(body, dict):
+            return body
+        # A JSON string holding JSON, or a list/number: keep it under "text" so nothing crashes.
+        return {"text": body if isinstance(body, str) else json.dumps(body)}
 
     def do_GET(self):
+        self._capture()
         url = urlparse(self.path)
         parts = [p for p in url.path.split("/") if p]
         if not self._authorised(url.path):
@@ -233,6 +341,10 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if parts == ["health"]:
                 return self._send(200, {"status": "ok"})
+            if parts == ["debug", "requests"]:
+                with _debug_lock:
+                    items = list(reversed(_debug_requests))
+                return self._send(200, {"count": len(items), "max": DEBUG_MAX, "requests": items})
             if parts == ["roles"]:
                 return self._send(200, [ROLES[r] for r in CRITICAL_ROLE_IDS])
             if parts == ["roles", "risk"]:
@@ -276,6 +388,7 @@ class Handler(BaseHTTPRequestHandler):
             arg = lambda name: (q.get(name) or [""])[0]
             if parts in (["profile"], ["candidates"], ["candidates", "scored"], ["ninebox"]):
                 rid = resolve_role(arg("role_id"))
+                self._note_role(rid)
                 if not rid:
                     return self._send(400, {"error": "role_id is required (R1, R2, R3 or the role title)",
                                             "roles": [{"role_id": r, "title": ROLES[r]["title"]} for r in CRITICAL_ROLE_IDS],
@@ -321,11 +434,15 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, {"error": f"Unknown id: {exc}"})
 
     def do_POST(self):
+        self._capture()
         url = urlparse(self.path)
         parts = [p for p in url.path.split("/") if p]
         if not self._authorised(url.path):
             return
         body = self._body()
+        if parts in READ_ROUTES:
+            # Values may arrive wrapped, e.g. {"input": {"role_id": "R3"}}; the body still wins over the query.
+            lift_nested_args(body)
         # Purple Fabric tools may send values as query parameters, or send empty strings when a
         # field isn't mapped. Merge query values in, and treat blank strings as missing.
         for key, values in parse_qs(url.query).items():
@@ -333,10 +450,8 @@ class Handler(BaseHTTPRequestHandler):
                 body[key] = values[0]
         # Purple Fabric API tools only send static query parameters, so the read endpoints also accept
         # POST with the values in a JSON body, e.g. POST /candidates/scored {"role_id": "R2"}.
-        if parts in (["profile"], ["candidates"], ["candidates", "scored"], ["ninebox"], ["employee"],
-                     ["risk"], ["plans", "list"], ["roles", "high-risk"], ["high-risk"]):
-            args = {k: str(v) for k, v in body.items()
-                    if k in ("role_id", "emp_id", "name", "department") and _filled(v)}
+        if parts in READ_ROUTES:
+            args = {k: str(v) for k, v in body.items() if k in READ_KEYS and _filled(v)}
             route = "/plans" if parts == ["plans", "list"] else url.path
             self.path = route + ("?" + urlencode(args) if args else "")
             return self.do_GET()
@@ -363,6 +478,7 @@ class Handler(BaseHTTPRequestHandler):
                                    "band": r["band"], "nine_box": r["nine_box"]["label"],
                                    "explanation": r["explanation"]} for r in scored["shortlist"]]
                     notes.append("candidates were empty; attached the calculated shortlist")
+                self._note_role(rid)
                 plan = {"plan_id": plan_id, "role_id": rid, "departing_emp_id": departing,
                         "candidates": candidates,
                         "development_plans": body.get("development_plans") if _filled(body.get("development_plans")) else None,
@@ -396,9 +512,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_DELETE(self):
         """DELETE /plans clears all saved plans (for resetting before a demo). Not meant as an agent tool."""
+        self._capture()
         url = urlparse(self.path)
         if not self._authorised(url.path):
             return
+        if [p for p in url.path.split("/") if p] == ["debug", "requests"]:
+            with _debug_lock:
+                count = len(_debug_requests)
+                _debug_requests.clear()
+            return self._send(200, {"cleared": count})
         if [p for p in url.path.split("/") if p] == ["plans"]:
             with _lock:
                 count = len(_read_plans())
