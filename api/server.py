@@ -46,7 +46,7 @@ from urllib.parse import parse_qs, parse_qsl, urlencode, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scoring"))
-from score_candidates import score_candidates  # noqa: E402
+from score_candidates import _kpi_component, nine_box, score_candidates  # noqa: E402
 
 DATA = ROOT / "data"
 PLANS_FILE = Path(os.environ.get("SN_PLANS_FILE", DATA / "plans.json"))
@@ -62,7 +62,7 @@ _debug_requests = deque(maxlen=DEBUG_MAX)
 _debug_lock = threading.Lock()
 
 # The read endpoints that accept POST with values in the body, and the keys they read.
-READ_ROUTES = (["profile"], ["candidates"], ["candidates", "scored"], ["ninebox"], ["employee"],
+READ_ROUTES = (["profile"], ["candidates"], ["candidates", "scored"], ["ninebox"], ["employee"], ["employee", "ninebox"],
                ["risk"], ["plans", "list"], ["roles", "high-risk"], ["high-risk"])
 READ_KEYS = ("role_id", "emp_id", "name", "department")
 # Wrapper keys some tools put the real arguments under, e.g. {"input": {"role_id": "R3"}}.
@@ -161,6 +161,37 @@ def high_risk_roles(department=None):
         })
     out.sort(key=lambda r: int(r["role_id"][1:]))
     return out
+
+def employee_nine_box(emp):
+    """One employee's profile with their 9-box placement, calculated the same way as in the role grids."""
+    e = _employee_with_kpis(emp)
+    kpi = _kpi_component(e, CALIBRATION, 4.0)
+    box = nine_box(kpi["effective_kpi"], e["potential"])
+    role = next((r for r in ROLES.values() if r["incumbent_emp_id"] == e["emp_id"]), None)
+    manager = EMPLOYEES.get(e["manager_id"] or "")
+    high_risk = _is_high_risk(e)
+    summary = (f"{e['name']} ({e['emp_id']}), {e['current_role']}, {e['grade']}, {e['department']}, "
+               f"{e['years_at_company']} years at the company. "
+               f"9-box: box {box['box']} {box['label']} ({box['performance']} performance, {box['potential']} potential). "
+               f"Effective KPI {kpi['effective_kpi']} ({kpi['trend']}"
+               + (f", calibration {-kpi['calibration_shift']:+}" if kpi["calibration_shift"] else "") + "). "
+               + ("Holds a high-risk position" + (f" ({role['role_id']})" if role else "") + "." if high_risk
+                  else "Not in a high-risk position."))
+    return {
+        "emp_id": e["emp_id"], "name": e["name"], "current_role": e["current_role"], "level": e["grade"],
+        "department": e["department"], "location": e["location"], "date_of_joining": e["date_of_joining"],
+        "years_at_company": e["years_at_company"], "years_total_experience": e["years_total_experience"],
+        "manager": f"{manager['name']} ({manager['emp_id']})" if manager else None,
+        "potential": e["potential"], "wants_senior_role": e["aspiration_senior_role"],
+        "competencies": e["competencies"], "skills": e["skills"], "kpi_history": e["kpi_history"],
+        "nine_box": {**box, "effective_kpi": kpi["effective_kpi"], "calibration_shift": kpi["calibration_shift"],
+                     "trend": kpi["trend"],
+                     "how": "Performance = calibrated, trend-adjusted KPI of the last 3 years (High >= 4.0, "
+                            "Medium >= 3.5, else Low). Potential = talent review rating."},
+        "high_risk": high_risk, "holds_role_id": role["role_id"] if role else None,
+        "summary_text": summary,
+    }
+
 
 def _role_summary(rid, compact=False):
     """Scored result for one role, for the all-roles endpoints. compact keeps only names, scores and bands."""
@@ -434,12 +465,14 @@ class Handler(BaseHTTPRequestHandler):
                                     "fit_score": r["fit_score"], "wants_senior_role": r["wants_senior_role"]}
                                    for r in scored["ranked"]]})
                 return self._send(200, scored)
-            if parts == ["employee"]:
+            if parts in (["employee"], ["employee", "ninebox"]):
                 emp = EMPLOYEES.get(arg("emp_id").strip().upper())
                 if not emp and arg("name"):
                     n = arg("name").strip().lower()
                     emp = next((e for e in EMPLOYEES.values() if n in e["name"].lower()), None)
-                return self._send(200, _employee_with_kpis(emp)) if emp else self._send(404, {"error": "No such employee; pass emp_id or name"})
+                if not emp:
+                    return self._send(404, {"error": "No such employee; pass emp_id or name"})
+                return self._send(200, employee_nine_box(emp) if parts[-1] == "ninebox" else _employee_with_kpis(emp))
             if parts == ["risk"]:
                 self.path = "/roles/risk"
                 return self.do_GET()

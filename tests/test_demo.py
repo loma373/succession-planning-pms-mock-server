@@ -185,6 +185,20 @@ class Api(unittest.TestCase):
         self.assertEqual(len(every), 49)
         self.assertIn("Om Das", every[3]["top_candidates"])
 
+    def test_employee_nine_box(self):
+        priya = self.call("/employee/ninebox", {"emp_id": "E005"})[1]
+        self.assertEqual((priya["name"], priya["nine_box"]["box"], priya["nine_box"]["label"]), ("Priya Sharma", 9, "Future leader"))
+        self.assertIn("box 9 Future leader", priya["summary_text"])
+        # Same placement as in the R1 grid.
+        self.assertEqual(self.by_name_r1()["Karan Malhotra"]["nine_box"]["label"],
+                         self.call("/employee/ninebox?name=karan")[1]["nine_box"]["label"])
+        rahul = self.call("/employee/ninebox", {"name": "Rahul Mehta"})[1]
+        self.assertEqual((rahul["holds_role_id"], rahul["high_risk"]), ("R1", True))
+        self.assertEqual(self.call("/employee/ninebox", {"emp_id": "E999"})[0], 404)
+
+    def by_name_r1(self):
+        return {r["name"]: r for r in score_candidates(server.candidates_payload("R1"))["ranked"]}
+
     def test_approve_by_role_without_plan_id(self):
         _, plan = self.call("/plans", {"role_id": "Engineering Manager, Platform", "candidates": []})
         self.assertEqual(plan["role_id"], "R2")
