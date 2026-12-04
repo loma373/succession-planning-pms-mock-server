@@ -164,6 +164,18 @@ class Api(unittest.TestCase):
         self.assertTrue(hr and all(r["department"] == "Human Resources" for r in hr))
         self.assertEqual(len(server.EMPLOYEES), 100)
 
+    def test_high_risk_roles_can_be_scored_and_planned(self):
+        r4 = self.call("/roles/high-risk")[1]["roles"][3]
+        self.assertEqual((r4["role_id"], r4["risk_level"], r4["success_profile"]), ("R4", "High", "generated"))
+        scored = self.call("/candidates/scored", {"role_id": "R4"})[1]
+        self.assertTrue(scored["shortlist"])
+        status, plan = self.call("/plans", {"role_id": "R4", "development_plans": "test"})
+        self.assertEqual((status, plan["role_id"], plan["departing_emp_id"]), (201, "R4", r4["holder_emp_id"]))
+        self.assertTrue(plan["candidates"])
+        # The critical-role views still show only R1-R3.
+        self.assertEqual([r["role_id"] for r in self.call("/roles")[1]], ["R1", "R2", "R3"])
+        self.assertEqual(len(self.call("/risk")[1]), 3)
+
     def test_approve_by_role_without_plan_id(self):
         _, plan = self.call("/plans", {"role_id": "Engineering Manager, Platform", "candidates": []})
         self.assertEqual(plan["role_id"], "R2")

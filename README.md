@@ -16,7 +16,7 @@ tests/test_demo.py        checks the demo story and every endpoint
 ```bash
 python3 data/build_data.py          # only needed if you change the data
 python3 docs/build_docs.py          # only needed if you change the documents
-python3 -m unittest discover tests  # 22 tests
+python3 -m unittest discover tests  # 23 tests
 SN_API_KEY=pick-a-secret python3 api/server.py   # http://localhost:8080
 ```
 
@@ -105,6 +105,8 @@ Also: Finance Controller (R3) has no ready-now successor, so it shows up in the 
 
 100 fictional employees in 8 departments, levels L2 to L7. Every employee has `years_at_company`
 (to 4 December 2026) and `level_rank` (L7 = 7). 49 positions are high risk (more than 5 years and L5-L7);
-only R1, R2 and R3 are critical. People added beyond the original 38 are at L4 and below in Sales
+only R1, R2 and R3 are critical. The other 46 get role IDs R4 to R49 with a success profile
+generated from the holder's level and skills (candidates: same department, one or two levels below), so
+scoring, the 9-box and plans work for them too. `/roles` and `/risk` still list only R1-R3. People added beyond the original 38 are at L4 and below in Sales
 Operations, Engineering and Finance (so the R1-R3 candidate pools don't change) or in five new departments,
 and the company KPI averages used for calibration are unchanged.

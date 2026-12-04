@@ -84,33 +84,62 @@ CALIBRATION = _calibration()
 
 HIGH_RISK_MIN_YEARS = 5      # more than this many years at the company
 HIGH_RISK_MIN_LEVEL = 5      # top 3 levels: L5, L6, L7
+CRITICAL_ROLE_IDS = list(ROLES)  # R1-R3 from roles.json: the only critical positions
+
+
+def _is_high_risk(e):
+    return e["years_at_company"] > HIGH_RISK_MIN_YEARS and e["level_rank"] >= HIGH_RISK_MIN_LEVEL
+
+
+def _register_high_risk_roles():
+    """Give every other high-risk position a role ID (R4 onwards) and a generated success profile, so the
+    same scoring, 9-box and plan endpoints work for it. Profiles are derived from the holder's level and skills."""
+    holders = {r["incumbent_emp_id"] for r in ROLES.values()}
+    matches = sorted((e for e in EMPLOYEES.values() if _is_high_risk(e) and e["emp_id"] not in holders),
+                     key=lambda e: (-e["level_rank"], -e["years_at_company"], e["emp_id"]))
+    weights, bands = PROFILES["R1"]["weights"], PROFILES["R1"]["bands"]
+    for n, e in enumerate(matches, start=len(ROLES) + 1):
+        rid, lvl = f"R{n}", e["level_rank"]
+        title = f"{e['current_role']} ({e['name']})"
+        ROLES[rid] = {"role_id": rid, "title": title, "department": e["department"], "grade": e["grade"],
+                      "incumbent_emp_id": e["emp_id"], "criticality": "High", "status": "Active",
+                      "profile_source": "generated from the holder's level and skills"}
+        target = {7: 4.0, 6: 3.5, 5: 3.0}[lvl]
+        PROFILES[rid] = {
+            "role_id": rid, "title": title, "min_kpi": 3.8,
+            "competency_targets": {c: target for c in e["competencies"]},
+            "min_years_experience": {7: 10, 6: 7, 5: 5}[lvl], "min_years_leading": {7: 3, 6: 2, 5: 1}[lvl],
+            "required_skills": [sk["skill"] for sk in e["skills"]],
+            "eligible_grades": [f"L{lvl - 2}", f"L{lvl - 1}"], "weights": weights, "bands": bands,
+            "generated": True}
+
+
+_register_high_risk_roles()
 
 
 def high_risk_roles(department=None):
     """Roles whose holder has more than 5 years at the company and is in the top 3 levels (L5-L7).
-    R1-R3 are the critical positions and always come first; every other match is 'High'."""
-    by_holder = {r["incumbent_emp_id"]: r for r in ROLES.values()}
+    R1-R3 are the critical positions and come first; every other match is 'High'. All have a role_id."""
     out = []
-    for e in EMPLOYEES.values():
-        if e["years_at_company"] <= HIGH_RISK_MIN_YEARS or e["level_rank"] < HIGH_RISK_MIN_LEVEL:
+    for rid, role in ROLES.items():
+        e = EMPLOYEES[role["incumbent_emp_id"]]
+        if not _is_high_risk(e):
             continue
         if department and department.strip().lower() not in e["department"].lower():
             continue
-        role = by_holder.get(e["emp_id"])
+        critical = rid in CRITICAL_ROLE_IDS
         out.append({
-            "role_id": role["role_id"] if role else None,
-            "role_title": e["current_role"], "department": e["department"],
+            "role_id": rid, "role_title": role["title"], "department": e["department"],
             "holder_emp_id": e["emp_id"], "holder_name": e["name"], "level": e["grade"],
             "years_at_company": e["years_at_company"],
-            "risk_level": "Critical" if role else "High",
-            "holder_status": role["status"] if role else "Active",
-            "has_succession_plan_profile": bool(role),
+            "risk_level": "Critical" if critical else "High",
+            "holder_status": role["status"],
+            "success_profile": "formal" if critical else "generated",
             "reason": f"{e['years_at_company']} years at the company (more than {HIGH_RISK_MIN_YEARS}) "
                       f"and level {e['grade']} (top 3 levels)",
         })
-    out.sort(key=lambda r: (r["role_id"] is None, r["role_id"] or "", -int(r["level"][1:]), -r["years_at_company"]))
+    out.sort(key=lambda r: int(r["role_id"][1:]))
     return out
-
 
 def _employee_with_kpis(emp):
     hist = sorted(({"year": k["year"], "overall_kpi": k["overall_kpi"], "manager_id": k["manager_id"]}
@@ -205,10 +234,11 @@ class Handler(BaseHTTPRequestHandler):
             if parts == ["health"]:
                 return self._send(200, {"status": "ok"})
             if parts == ["roles"]:
-                return self._send(200, list(ROLES.values()))
+                return self._send(200, [ROLES[r] for r in CRITICAL_ROLE_IDS])
             if parts == ["roles", "risk"]:
                 out = []
-                for rid, role in ROLES.items():
+                for rid in CRITICAL_ROLE_IDS:
+                    role = ROLES[rid]
                     s = score_candidates(candidates_payload(rid))
                     out.append({"role_id": rid, "title": role["title"], "status": role["status"],
                                 "criticality": role["criticality"], "ready_now": s["ready_now_count"],
@@ -233,7 +263,7 @@ class Handler(BaseHTTPRequestHandler):
             if parts == ["courses"]:
                 return self._send(200, COURSES)
             if parts == ["plans"]:
-                plans = list(_read_plans().values())
+                plans = list(reversed(list(_read_plans().values())))  # latest save first on equal timestamps
                 if "role_id" in q:
                     rid = resolve_role(q["role_id"][0]) or q["role_id"][0]
                     plans = [p for p in plans if p.get("role_id") == rid]
@@ -248,7 +278,8 @@ class Handler(BaseHTTPRequestHandler):
                 rid = resolve_role(arg("role_id"))
                 if not rid:
                     return self._send(400, {"error": "role_id is required (R1, R2, R3 or the role title)",
-                                            "roles": [{"role_id": r, "title": x["title"]} for r, x in ROLES.items()]})
+                                            "roles": [{"role_id": r, "title": ROLES[r]["title"]} for r in CRITICAL_ROLE_IDS],
+                                            "more": "Other high-risk roles (R4 onwards) are listed by /roles/high-risk"})
                 if parts == ["profile"]:
                     return self._send(200, PROFILES[rid])
                 if parts == ["candidates"]:
@@ -278,12 +309,12 @@ class Handler(BaseHTTPRequestHandler):
                 roles = high_risk_roles(arg("department") or None)
                 return self._send(200, {
                     "rule": f"High risk = more than {HIGH_RISK_MIN_YEARS} years at the company and level L5, L6 or L7. "
-                            "R1-R3 are the critical positions with succession profiles.",
+                            "R1-R3 are the critical positions; every role here has a role_id usable for scoring and plans.",
                     "count": len(roles),
                     "critical_count": sum(1 for r in roles if r["risk_level"] == "Critical"),
                     "roles": roles,
                     "summary_text": "\n".join(
-                        f"{r['risk_level']} | {r['role_id'] or '-'} | {r['role_title']} | {r['holder_name']} "
+                        f"{r['risk_level']} | {r['role_id']} | {r['role_title']} | {r['holder_name']} "
                         f"({r['level']}, {r['years_at_company']} yrs)" for r in roles)})
             return self._send(404, {"error": "Not found", "path": url.path})
         except KeyError as exc:
@@ -346,7 +377,8 @@ class Handler(BaseHTTPRequestHandler):
                 if not plan and not plan_id:
                     # No plan ID: approve the newest pending plan for the role, or the newest pending plan overall.
                     rid = resolve_role(body.get("role_id")) if _filled(body.get("role_id")) else None
-                    pending = sorted((p for p in plans.values() if p["status"] == "PENDING_HR_APPROVAL"
+                    # Reversed save order first, so plans saved in the same second still put the latest first.
+                    pending = sorted((p for p in reversed(list(plans.values())) if p["status"] == "PENDING_HR_APPROVAL"
                                       and (rid is None or p.get("role_id") in (rid, None, ""))),
                                      key=lambda p: p["created_at"], reverse=True)
                     plan = pending[0] if pending else None
