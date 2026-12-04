@@ -74,6 +74,12 @@ class DemoStory(unittest.TestCase):
         self.assertEqual(len(queue), 4)
         self.assertTrue(queue[0].startswith("Candidate: Priya Sharma"))
 
+    def test_no_development_when_someone_is_ready_now(self):
+        r2 = score_candidates(server.candidates_payload("R2"))
+        self.assertEqual(r2["shortlist"][0]["band"], "Ready now")
+        self.assertFalse(r2["needs_development"])
+        self.assertEqual(r2["development_queue"], "")
+
     def test_accepts_json_string_input(self):
         as_string = json.dumps(server.candidates_payload("R1"))
         self.assertEqual(score_candidates(as_string)["shortlist"][0]["name"], "Priya Sharma")

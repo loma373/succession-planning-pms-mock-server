@@ -232,6 +232,8 @@ def score_candidates(candidates_payload, top_n=5):
     for r in results:
         cell = f"{r['nine_box']['box']} {r['nine_box']['label']} ({r['nine_box']['performance']} performance, {r['nine_box']['potential']} potential)"
         grid.setdefault(cell, []).append(r["name"])
+    needs_dev = (not any(r["band"] == "Ready now" for r in interested)
+                 and any(r["band"] == "Ready in 6-12 months" for r in interested[:top_n]))
     return {
         "role_id": data["role_id"],
         "role_title": profile["title"],
@@ -249,7 +251,8 @@ def score_candidates(candidates_payload, top_n=5):
             for i, r in enumerate(interested[:top_n], 1))
             + "".join(f"\nAlso strong but does not want a senior role: {r['name']} (fit {r['fit_score']})"
                       for r in results if not r["wants_senior_role"] and r["band"] == "Ready now"),
-        "needs_development": any(r["band"] == "Ready in 6-12 months" for r in interested[:top_n]),
+        # Development plans are only needed when nobody who wants the role is ready now.
+        "needs_development": needs_dev,
         "development_queue": "\n".join(r["planner_query"] for r in interested[:top_n]
-                                       if r["band"] == "Ready in 6-12 months"),
+                                       if r["band"] == "Ready in 6-12 months") if needs_dev else "",
     }
