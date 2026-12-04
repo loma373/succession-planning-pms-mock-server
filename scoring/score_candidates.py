@@ -243,4 +243,13 @@ def score_candidates(candidates_payload, top_n=5):
         "ready_now_count": sum(1 for r in interested if r["band"] == "Ready now"),
         "ready_soon_count": sum(1 for r in interested if r["band"] == "Ready in 6-12 months"),
         "nine_box_grid": dict(sorted(grid.items(), key=lambda kv: -int(kv[0].split()[0]))),
+        # Ready-made text fields for Purple Fabric automation agents, so they copy rather than retype.
+        "shortlist_text": "\n".join(
+            f"{i}. {r['name']} | fit {r['fit_score']} | {r['band']} | 9-box {r['nine_box']['box']} {r['nine_box']['label']}"
+            for i, r in enumerate(interested[:top_n], 1))
+            + "".join(f"\nAlso strong but does not want a senior role: {r['name']} (fit {r['fit_score']})"
+                      for r in results if not r["wants_senior_role"] and r["band"] == "Ready now"),
+        "needs_development": any(r["band"] == "Ready in 6-12 months" for r in interested[:top_n]),
+        "development_queue": "\n".join(r["planner_query"] for r in interested[:top_n]
+                                       if r["band"] == "Ready in 6-12 months"),
     }

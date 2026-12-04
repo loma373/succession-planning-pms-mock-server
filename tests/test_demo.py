@@ -66,6 +66,14 @@ class DemoStory(unittest.TestCase):
         self.assertIn("Stakeholder Management 3.0 vs 4.0", q)
         self.assertIn("missing skills: Sales Forecasting, Budgeting", q)
 
+    def test_agent_text_fields(self):
+        self.assertTrue(self.r1["needs_development"])
+        self.assertTrue(self.r1["shortlist_text"].startswith("1. Priya Sharma | fit 81.7 | Ready in 6-12 months | 9-box 9 Future leader"))
+        self.assertIn("Also strong but does not want a senior role: Arjun Nair", self.r1["shortlist_text"])
+        queue = self.r1["development_queue"].split("\n")
+        self.assertEqual(len(queue), 4)
+        self.assertTrue(queue[0].startswith("Candidate: Priya Sharma"))
+
     def test_accepts_json_string_input(self):
         as_string = json.dumps(server.candidates_payload("R1"))
         self.assertEqual(score_candidates(as_string)["shortlist"][0]["name"], "Priya Sharma")
