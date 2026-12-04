@@ -1006,5 +1006,1403 @@
     "year": 2025,
     "overall_kpi": 3.7,
     "manager_id": "E028"
+  },
+  {
+    "emp_id": "E039",
+    "year": 2021,
+    "overall_kpi": 3.9,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E039",
+    "year": 2022,
+    "overall_kpi": 4.0,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E039",
+    "year": 2023,
+    "overall_kpi": 4.0,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E039",
+    "year": 2024,
+    "overall_kpi": 4.0,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E039",
+    "year": 2025,
+    "overall_kpi": 4.0,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E040",
+    "year": 2021,
+    "overall_kpi": 3.4,
+    "manager_id": "E039"
+  },
+  {
+    "emp_id": "E040",
+    "year": 2022,
+    "overall_kpi": 3.5,
+    "manager_id": "E039"
+  },
+  {
+    "emp_id": "E040",
+    "year": 2023,
+    "overall_kpi": 3.6,
+    "manager_id": "E039"
+  },
+  {
+    "emp_id": "E040",
+    "year": 2024,
+    "overall_kpi": 3.8,
+    "manager_id": "E039"
+  },
+  {
+    "emp_id": "E040",
+    "year": 2025,
+    "overall_kpi": 3.4,
+    "manager_id": "E039"
+  },
+  {
+    "emp_id": "E041",
+    "year": 2021,
+    "overall_kpi": 4.2,
+    "manager_id": "E039"
+  },
+  {
+    "emp_id": "E041",
+    "year": 2022,
+    "overall_kpi": 4.4,
+    "manager_id": "E039"
+  },
+  {
+    "emp_id": "E041",
+    "year": 2023,
+    "overall_kpi": 4.2,
+    "manager_id": "E039"
+  },
+  {
+    "emp_id": "E041",
+    "year": 2024,
+    "overall_kpi": 3.9,
+    "manager_id": "E039"
+  },
+  {
+    "emp_id": "E041",
+    "year": 2025,
+    "overall_kpi": 4.0,
+    "manager_id": "E039"
+  },
+  {
+    "emp_id": "E042",
+    "year": 2021,
+    "overall_kpi": 3.9,
+    "manager_id": "E040"
+  },
+  {
+    "emp_id": "E042",
+    "year": 2022,
+    "overall_kpi": 3.8,
+    "manager_id": "E040"
+  },
+  {
+    "emp_id": "E042",
+    "year": 2023,
+    "overall_kpi": 3.9,
+    "manager_id": "E040"
+  },
+  {
+    "emp_id": "E042",
+    "year": 2024,
+    "overall_kpi": 3.9,
+    "manager_id": "E040"
+  },
+  {
+    "emp_id": "E042",
+    "year": 2025,
+    "overall_kpi": 3.6,
+    "manager_id": "E040"
+  },
+  {
+    "emp_id": "E043",
+    "year": 2021,
+    "overall_kpi": 4.4,
+    "manager_id": "E041"
+  },
+  {
+    "emp_id": "E043",
+    "year": 2022,
+    "overall_kpi": 4.2,
+    "manager_id": "E041"
+  },
+  {
+    "emp_id": "E043",
+    "year": 2023,
+    "overall_kpi": 4.3,
+    "manager_id": "E041"
+  },
+  {
+    "emp_id": "E043",
+    "year": 2024,
+    "overall_kpi": 4.0,
+    "manager_id": "E041"
+  },
+  {
+    "emp_id": "E043",
+    "year": 2025,
+    "overall_kpi": 4.3,
+    "manager_id": "E041"
+  },
+  {
+    "emp_id": "E044",
+    "year": 2021,
+    "overall_kpi": 3.9,
+    "manager_id": "E040"
+  },
+  {
+    "emp_id": "E044",
+    "year": 2022,
+    "overall_kpi": 3.5,
+    "manager_id": "E040"
+  },
+  {
+    "emp_id": "E044",
+    "year": 2023,
+    "overall_kpi": 4.0,
+    "manager_id": "E040"
+  },
+  {
+    "emp_id": "E044",
+    "year": 2024,
+    "overall_kpi": 3.5,
+    "manager_id": "E040"
+  },
+  {
+    "emp_id": "E044",
+    "year": 2025,
+    "overall_kpi": 3.5,
+    "manager_id": "E040"
+  },
+  {
+    "emp_id": "E045",
+    "year": 2021,
+    "overall_kpi": 3.3,
+    "manager_id": "E042"
+  },
+  {
+    "emp_id": "E045",
+    "year": 2022,
+    "overall_kpi": 3.3,
+    "manager_id": "E042"
+  },
+  {
+    "emp_id": "E045",
+    "year": 2023,
+    "overall_kpi": 3.7,
+    "manager_id": "E042"
+  },
+  {
+    "emp_id": "E045",
+    "year": 2024,
+    "overall_kpi": 3.6,
+    "manager_id": "E042"
+  },
+  {
+    "emp_id": "E045",
+    "year": 2025,
+    "overall_kpi": 3.3,
+    "manager_id": "E042"
+  },
+  {
+    "emp_id": "E046",
+    "year": 2024,
+    "overall_kpi": 3.2,
+    "manager_id": "E043"
+  },
+  {
+    "emp_id": "E046",
+    "year": 2025,
+    "overall_kpi": 3.6,
+    "manager_id": "E043"
+  },
+  {
+    "emp_id": "E047",
+    "year": 2025,
+    "overall_kpi": 4.5,
+    "manager_id": "E045"
+  },
+  {
+    "emp_id": "E048",
+    "year": 2022,
+    "overall_kpi": 3.6,
+    "manager_id": "E043"
+  },
+  {
+    "emp_id": "E048",
+    "year": 2023,
+    "overall_kpi": 3.5,
+    "manager_id": "E043"
+  },
+  {
+    "emp_id": "E048",
+    "year": 2024,
+    "overall_kpi": 4.0,
+    "manager_id": "E043"
+  },
+  {
+    "emp_id": "E048",
+    "year": 2025,
+    "overall_kpi": 3.5,
+    "manager_id": "E043"
+  },
+  {
+    "emp_id": "E049",
+    "year": 2025,
+    "overall_kpi": 3.9,
+    "manager_id": "E046"
+  },
+  {
+    "emp_id": "E050",
+    "year": 2024,
+    "overall_kpi": 3.5,
+    "manager_id": "E044"
+  },
+  {
+    "emp_id": "E050",
+    "year": 2025,
+    "overall_kpi": 3.1,
+    "manager_id": "E044"
+  },
+  {
+    "emp_id": "E051",
+    "year": 2021,
+    "overall_kpi": 3.7,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E051",
+    "year": 2022,
+    "overall_kpi": 3.7,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E051",
+    "year": 2023,
+    "overall_kpi": 4.0,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E051",
+    "year": 2024,
+    "overall_kpi": 3.6,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E051",
+    "year": 2025,
+    "overall_kpi": 3.6,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E052",
+    "year": 2021,
+    "overall_kpi": 4.4,
+    "manager_id": "E051"
+  },
+  {
+    "emp_id": "E052",
+    "year": 2022,
+    "overall_kpi": 4.2,
+    "manager_id": "E051"
+  },
+  {
+    "emp_id": "E052",
+    "year": 2023,
+    "overall_kpi": 4.4,
+    "manager_id": "E051"
+  },
+  {
+    "emp_id": "E052",
+    "year": 2024,
+    "overall_kpi": 4.1,
+    "manager_id": "E051"
+  },
+  {
+    "emp_id": "E052",
+    "year": 2025,
+    "overall_kpi": 4.4,
+    "manager_id": "E051"
+  },
+  {
+    "emp_id": "E053",
+    "year": 2021,
+    "overall_kpi": 3.8,
+    "manager_id": "E051"
+  },
+  {
+    "emp_id": "E053",
+    "year": 2022,
+    "overall_kpi": 3.5,
+    "manager_id": "E051"
+  },
+  {
+    "emp_id": "E053",
+    "year": 2023,
+    "overall_kpi": 3.7,
+    "manager_id": "E051"
+  },
+  {
+    "emp_id": "E053",
+    "year": 2024,
+    "overall_kpi": 3.8,
+    "manager_id": "E051"
+  },
+  {
+    "emp_id": "E053",
+    "year": 2025,
+    "overall_kpi": 3.6,
+    "manager_id": "E051"
+  },
+  {
+    "emp_id": "E054",
+    "year": 2023,
+    "overall_kpi": 4.4,
+    "manager_id": "E052"
+  },
+  {
+    "emp_id": "E054",
+    "year": 2024,
+    "overall_kpi": 4.7,
+    "manager_id": "E052"
+  },
+  {
+    "emp_id": "E054",
+    "year": 2025,
+    "overall_kpi": 4.6,
+    "manager_id": "E052"
+  },
+  {
+    "emp_id": "E055",
+    "year": 2023,
+    "overall_kpi": 3.0,
+    "manager_id": "E053"
+  },
+  {
+    "emp_id": "E055",
+    "year": 2024,
+    "overall_kpi": 3.5,
+    "manager_id": "E053"
+  },
+  {
+    "emp_id": "E055",
+    "year": 2025,
+    "overall_kpi": 3.0,
+    "manager_id": "E053"
+  },
+  {
+    "emp_id": "E056",
+    "year": 2022,
+    "overall_kpi": 3.8,
+    "manager_id": "E052"
+  },
+  {
+    "emp_id": "E056",
+    "year": 2023,
+    "overall_kpi": 3.8,
+    "manager_id": "E052"
+  },
+  {
+    "emp_id": "E056",
+    "year": 2024,
+    "overall_kpi": 4.1,
+    "manager_id": "E052"
+  },
+  {
+    "emp_id": "E056",
+    "year": 2025,
+    "overall_kpi": 4.2,
+    "manager_id": "E052"
+  },
+  {
+    "emp_id": "E057",
+    "year": 2021,
+    "overall_kpi": 4.5,
+    "manager_id": "E054"
+  },
+  {
+    "emp_id": "E057",
+    "year": 2022,
+    "overall_kpi": 4.6,
+    "manager_id": "E054"
+  },
+  {
+    "emp_id": "E057",
+    "year": 2023,
+    "overall_kpi": 4.3,
+    "manager_id": "E054"
+  },
+  {
+    "emp_id": "E057",
+    "year": 2024,
+    "overall_kpi": 4.4,
+    "manager_id": "E054"
+  },
+  {
+    "emp_id": "E057",
+    "year": 2025,
+    "overall_kpi": 4.5,
+    "manager_id": "E054"
+  },
+  {
+    "emp_id": "E058",
+    "year": 2021,
+    "overall_kpi": 3.8,
+    "manager_id": "E055"
+  },
+  {
+    "emp_id": "E058",
+    "year": 2022,
+    "overall_kpi": 3.7,
+    "manager_id": "E055"
+  },
+  {
+    "emp_id": "E058",
+    "year": 2023,
+    "overall_kpi": 3.8,
+    "manager_id": "E055"
+  },
+  {
+    "emp_id": "E058",
+    "year": 2024,
+    "overall_kpi": 3.4,
+    "manager_id": "E055"
+  },
+  {
+    "emp_id": "E058",
+    "year": 2025,
+    "overall_kpi": 3.5,
+    "manager_id": "E055"
+  },
+  {
+    "emp_id": "E059",
+    "year": 2023,
+    "overall_kpi": 4.4,
+    "manager_id": "E055"
+  },
+  {
+    "emp_id": "E059",
+    "year": 2024,
+    "overall_kpi": 4.1,
+    "manager_id": "E055"
+  },
+  {
+    "emp_id": "E059",
+    "year": 2025,
+    "overall_kpi": 4.4,
+    "manager_id": "E055"
+  },
+  {
+    "emp_id": "E060",
+    "year": 2024,
+    "overall_kpi": 4.1,
+    "manager_id": "E058"
+  },
+  {
+    "emp_id": "E060",
+    "year": 2025,
+    "overall_kpi": 4.2,
+    "manager_id": "E058"
+  },
+  {
+    "emp_id": "E061",
+    "year": 2024,
+    "overall_kpi": 3.3,
+    "manager_id": "E057"
+  },
+  {
+    "emp_id": "E061",
+    "year": 2025,
+    "overall_kpi": 3.5,
+    "manager_id": "E057"
+  },
+  {
+    "emp_id": "E062",
+    "year": 2025,
+    "overall_kpi": 3.3,
+    "manager_id": "E058"
+  },
+  {
+    "emp_id": "E063",
+    "year": 2021,
+    "overall_kpi": 3.8,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E063",
+    "year": 2022,
+    "overall_kpi": 3.7,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E063",
+    "year": 2023,
+    "overall_kpi": 3.5,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E063",
+    "year": 2024,
+    "overall_kpi": 3.3,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E063",
+    "year": 2025,
+    "overall_kpi": 3.3,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E064",
+    "year": 2021,
+    "overall_kpi": 3.8,
+    "manager_id": "E063"
+  },
+  {
+    "emp_id": "E064",
+    "year": 2022,
+    "overall_kpi": 3.6,
+    "manager_id": "E063"
+  },
+  {
+    "emp_id": "E064",
+    "year": 2023,
+    "overall_kpi": 3.7,
+    "manager_id": "E063"
+  },
+  {
+    "emp_id": "E064",
+    "year": 2024,
+    "overall_kpi": 3.3,
+    "manager_id": "E063"
+  },
+  {
+    "emp_id": "E064",
+    "year": 2025,
+    "overall_kpi": 3.4,
+    "manager_id": "E063"
+  },
+  {
+    "emp_id": "E065",
+    "year": 2021,
+    "overall_kpi": 4.2,
+    "manager_id": "E063"
+  },
+  {
+    "emp_id": "E065",
+    "year": 2022,
+    "overall_kpi": 4.4,
+    "manager_id": "E063"
+  },
+  {
+    "emp_id": "E065",
+    "year": 2023,
+    "overall_kpi": 4.3,
+    "manager_id": "E063"
+  },
+  {
+    "emp_id": "E065",
+    "year": 2024,
+    "overall_kpi": 4.3,
+    "manager_id": "E063"
+  },
+  {
+    "emp_id": "E065",
+    "year": 2025,
+    "overall_kpi": 4.2,
+    "manager_id": "E063"
+  },
+  {
+    "emp_id": "E066",
+    "year": 2023,
+    "overall_kpi": 4.1,
+    "manager_id": "E064"
+  },
+  {
+    "emp_id": "E066",
+    "year": 2024,
+    "overall_kpi": 4.1,
+    "manager_id": "E064"
+  },
+  {
+    "emp_id": "E066",
+    "year": 2025,
+    "overall_kpi": 4.2,
+    "manager_id": "E064"
+  },
+  {
+    "emp_id": "E067",
+    "year": 2021,
+    "overall_kpi": 3.8,
+    "manager_id": "E065"
+  },
+  {
+    "emp_id": "E067",
+    "year": 2022,
+    "overall_kpi": 3.3,
+    "manager_id": "E065"
+  },
+  {
+    "emp_id": "E067",
+    "year": 2023,
+    "overall_kpi": 3.6,
+    "manager_id": "E065"
+  },
+  {
+    "emp_id": "E067",
+    "year": 2024,
+    "overall_kpi": 3.4,
+    "manager_id": "E065"
+  },
+  {
+    "emp_id": "E067",
+    "year": 2025,
+    "overall_kpi": 3.4,
+    "manager_id": "E065"
+  },
+  {
+    "emp_id": "E068",
+    "year": 2021,
+    "overall_kpi": 4.3,
+    "manager_id": "E064"
+  },
+  {
+    "emp_id": "E068",
+    "year": 2022,
+    "overall_kpi": 3.9,
+    "manager_id": "E064"
+  },
+  {
+    "emp_id": "E068",
+    "year": 2023,
+    "overall_kpi": 3.8,
+    "manager_id": "E064"
+  },
+  {
+    "emp_id": "E068",
+    "year": 2024,
+    "overall_kpi": 4.4,
+    "manager_id": "E064"
+  },
+  {
+    "emp_id": "E068",
+    "year": 2025,
+    "overall_kpi": 4.3,
+    "manager_id": "E064"
+  },
+  {
+    "emp_id": "E069",
+    "year": 2021,
+    "overall_kpi": 3.9,
+    "manager_id": "E066"
+  },
+  {
+    "emp_id": "E069",
+    "year": 2022,
+    "overall_kpi": 4.3,
+    "manager_id": "E066"
+  },
+  {
+    "emp_id": "E069",
+    "year": 2023,
+    "overall_kpi": 3.9,
+    "manager_id": "E066"
+  },
+  {
+    "emp_id": "E069",
+    "year": 2024,
+    "overall_kpi": 4.1,
+    "manager_id": "E066"
+  },
+  {
+    "emp_id": "E069",
+    "year": 2025,
+    "overall_kpi": 4.3,
+    "manager_id": "E066"
+  },
+  {
+    "emp_id": "E070",
+    "year": 2022,
+    "overall_kpi": 3.1,
+    "manager_id": "E067"
+  },
+  {
+    "emp_id": "E070",
+    "year": 2023,
+    "overall_kpi": 3.1,
+    "manager_id": "E067"
+  },
+  {
+    "emp_id": "E070",
+    "year": 2024,
+    "overall_kpi": 3.4,
+    "manager_id": "E067"
+  },
+  {
+    "emp_id": "E070",
+    "year": 2025,
+    "overall_kpi": 3.3,
+    "manager_id": "E067"
+  },
+  {
+    "emp_id": "E071",
+    "year": 2022,
+    "overall_kpi": 4.4,
+    "manager_id": "E066"
+  },
+  {
+    "emp_id": "E071",
+    "year": 2023,
+    "overall_kpi": 4.3,
+    "manager_id": "E066"
+  },
+  {
+    "emp_id": "E071",
+    "year": 2024,
+    "overall_kpi": 4.1,
+    "manager_id": "E066"
+  },
+  {
+    "emp_id": "E071",
+    "year": 2025,
+    "overall_kpi": 4.0,
+    "manager_id": "E066"
+  },
+  {
+    "emp_id": "E072",
+    "year": 2025,
+    "overall_kpi": 3.9,
+    "manager_id": "E070"
+  },
+  {
+    "emp_id": "E073",
+    "year": 2024,
+    "overall_kpi": 3.2,
+    "manager_id": "E069"
+  },
+  {
+    "emp_id": "E073",
+    "year": 2025,
+    "overall_kpi": 3.6,
+    "manager_id": "E069"
+  },
+  {
+    "emp_id": "E074",
+    "year": 2024,
+    "overall_kpi": 4.0,
+    "manager_id": "E066"
+  },
+  {
+    "emp_id": "E074",
+    "year": 2025,
+    "overall_kpi": 3.8,
+    "manager_id": "E066"
+  },
+  {
+    "emp_id": "E075",
+    "year": 2021,
+    "overall_kpi": 3.7,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E075",
+    "year": 2022,
+    "overall_kpi": 3.8,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E075",
+    "year": 2023,
+    "overall_kpi": 3.8,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E075",
+    "year": 2024,
+    "overall_kpi": 3.6,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E075",
+    "year": 2025,
+    "overall_kpi": 3.6,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E076",
+    "year": 2021,
+    "overall_kpi": 3.2,
+    "manager_id": "E075"
+  },
+  {
+    "emp_id": "E076",
+    "year": 2022,
+    "overall_kpi": 3.1,
+    "manager_id": "E075"
+  },
+  {
+    "emp_id": "E076",
+    "year": 2023,
+    "overall_kpi": 3.1,
+    "manager_id": "E075"
+  },
+  {
+    "emp_id": "E076",
+    "year": 2024,
+    "overall_kpi": 3.1,
+    "manager_id": "E075"
+  },
+  {
+    "emp_id": "E076",
+    "year": 2025,
+    "overall_kpi": 3.1,
+    "manager_id": "E075"
+  },
+  {
+    "emp_id": "E077",
+    "year": 2021,
+    "overall_kpi": 3.5,
+    "manager_id": "E075"
+  },
+  {
+    "emp_id": "E077",
+    "year": 2022,
+    "overall_kpi": 3.7,
+    "manager_id": "E075"
+  },
+  {
+    "emp_id": "E077",
+    "year": 2023,
+    "overall_kpi": 3.3,
+    "manager_id": "E075"
+  },
+  {
+    "emp_id": "E077",
+    "year": 2024,
+    "overall_kpi": 3.5,
+    "manager_id": "E075"
+  },
+  {
+    "emp_id": "E077",
+    "year": 2025,
+    "overall_kpi": 3.4,
+    "manager_id": "E075"
+  },
+  {
+    "emp_id": "E078",
+    "year": 2021,
+    "overall_kpi": 4.2,
+    "manager_id": "E076"
+  },
+  {
+    "emp_id": "E078",
+    "year": 2022,
+    "overall_kpi": 4.5,
+    "manager_id": "E076"
+  },
+  {
+    "emp_id": "E078",
+    "year": 2023,
+    "overall_kpi": 4.0,
+    "manager_id": "E076"
+  },
+  {
+    "emp_id": "E078",
+    "year": 2024,
+    "overall_kpi": 4.6,
+    "manager_id": "E076"
+  },
+  {
+    "emp_id": "E078",
+    "year": 2025,
+    "overall_kpi": 4.4,
+    "manager_id": "E076"
+  },
+  {
+    "emp_id": "E079",
+    "year": 2021,
+    "overall_kpi": 4.0,
+    "manager_id": "E077"
+  },
+  {
+    "emp_id": "E079",
+    "year": 2022,
+    "overall_kpi": 4.2,
+    "manager_id": "E077"
+  },
+  {
+    "emp_id": "E079",
+    "year": 2023,
+    "overall_kpi": 4.3,
+    "manager_id": "E077"
+  },
+  {
+    "emp_id": "E079",
+    "year": 2024,
+    "overall_kpi": 4.2,
+    "manager_id": "E077"
+  },
+  {
+    "emp_id": "E079",
+    "year": 2025,
+    "overall_kpi": 4.1,
+    "manager_id": "E077"
+  },
+  {
+    "emp_id": "E080",
+    "year": 2022,
+    "overall_kpi": 4.3,
+    "manager_id": "E076"
+  },
+  {
+    "emp_id": "E080",
+    "year": 2023,
+    "overall_kpi": 4.3,
+    "manager_id": "E076"
+  },
+  {
+    "emp_id": "E080",
+    "year": 2024,
+    "overall_kpi": 4.6,
+    "manager_id": "E076"
+  },
+  {
+    "emp_id": "E080",
+    "year": 2025,
+    "overall_kpi": 4.2,
+    "manager_id": "E076"
+  },
+  {
+    "emp_id": "E081",
+    "year": 2024,
+    "overall_kpi": 4.2,
+    "manager_id": "E078"
+  },
+  {
+    "emp_id": "E081",
+    "year": 2025,
+    "overall_kpi": 4.2,
+    "manager_id": "E078"
+  },
+  {
+    "emp_id": "E082",
+    "year": 2021,
+    "overall_kpi": 3.2,
+    "manager_id": "E079"
+  },
+  {
+    "emp_id": "E082",
+    "year": 2022,
+    "overall_kpi": 3.0,
+    "manager_id": "E079"
+  },
+  {
+    "emp_id": "E082",
+    "year": 2023,
+    "overall_kpi": 3.0,
+    "manager_id": "E079"
+  },
+  {
+    "emp_id": "E082",
+    "year": 2024,
+    "overall_kpi": 3.0,
+    "manager_id": "E079"
+  },
+  {
+    "emp_id": "E082",
+    "year": 2025,
+    "overall_kpi": 3.2,
+    "manager_id": "E079"
+  },
+  {
+    "emp_id": "E083",
+    "year": 2023,
+    "overall_kpi": 4.1,
+    "manager_id": "E080"
+  },
+  {
+    "emp_id": "E083",
+    "year": 2024,
+    "overall_kpi": 4.3,
+    "manager_id": "E080"
+  },
+  {
+    "emp_id": "E083",
+    "year": 2025,
+    "overall_kpi": 4.4,
+    "manager_id": "E080"
+  },
+  {
+    "emp_id": "E084",
+    "year": 2023,
+    "overall_kpi": 4.1,
+    "manager_id": "E078"
+  },
+  {
+    "emp_id": "E084",
+    "year": 2024,
+    "overall_kpi": 4.0,
+    "manager_id": "E078"
+  },
+  {
+    "emp_id": "E084",
+    "year": 2025,
+    "overall_kpi": 4.3,
+    "manager_id": "E078"
+  },
+  {
+    "emp_id": "E085",
+    "year": 2024,
+    "overall_kpi": 4.2,
+    "manager_id": "E082"
+  },
+  {
+    "emp_id": "E085",
+    "year": 2025,
+    "overall_kpi": 4.4,
+    "manager_id": "E082"
+  },
+  {
+    "emp_id": "E086",
+    "year": 2025,
+    "overall_kpi": 3.7,
+    "manager_id": "E082"
+  },
+  {
+    "emp_id": "E087",
+    "year": 2021,
+    "overall_kpi": 3.8,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E087",
+    "year": 2022,
+    "overall_kpi": 3.7,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E087",
+    "year": 2023,
+    "overall_kpi": 3.1,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E087",
+    "year": 2024,
+    "overall_kpi": 3.5,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E087",
+    "year": 2025,
+    "overall_kpi": 3.2,
+    "manager_id": null
+  },
+  {
+    "emp_id": "E088",
+    "year": 2021,
+    "overall_kpi": 3.9,
+    "manager_id": "E087"
+  },
+  {
+    "emp_id": "E088",
+    "year": 2022,
+    "overall_kpi": 4.0,
+    "manager_id": "E087"
+  },
+  {
+    "emp_id": "E088",
+    "year": 2023,
+    "overall_kpi": 3.7,
+    "manager_id": "E087"
+  },
+  {
+    "emp_id": "E088",
+    "year": 2024,
+    "overall_kpi": 4.0,
+    "manager_id": "E087"
+  },
+  {
+    "emp_id": "E088",
+    "year": 2025,
+    "overall_kpi": 4.0,
+    "manager_id": "E087"
+  },
+  {
+    "emp_id": "E089",
+    "year": 2021,
+    "overall_kpi": 4.4,
+    "manager_id": "E087"
+  },
+  {
+    "emp_id": "E089",
+    "year": 2022,
+    "overall_kpi": 4.5,
+    "manager_id": "E087"
+  },
+  {
+    "emp_id": "E089",
+    "year": 2023,
+    "overall_kpi": 4.0,
+    "manager_id": "E087"
+  },
+  {
+    "emp_id": "E089",
+    "year": 2024,
+    "overall_kpi": 4.2,
+    "manager_id": "E087"
+  },
+  {
+    "emp_id": "E089",
+    "year": 2025,
+    "overall_kpi": 4.1,
+    "manager_id": "E087"
+  },
+  {
+    "emp_id": "E090",
+    "year": 2021,
+    "overall_kpi": 4.1,
+    "manager_id": "E088"
+  },
+  {
+    "emp_id": "E090",
+    "year": 2022,
+    "overall_kpi": 3.6,
+    "manager_id": "E088"
+  },
+  {
+    "emp_id": "E090",
+    "year": 2023,
+    "overall_kpi": 3.8,
+    "manager_id": "E088"
+  },
+  {
+    "emp_id": "E090",
+    "year": 2024,
+    "overall_kpi": 3.7,
+    "manager_id": "E088"
+  },
+  {
+    "emp_id": "E090",
+    "year": 2025,
+    "overall_kpi": 3.5,
+    "manager_id": "E088"
+  },
+  {
+    "emp_id": "E091",
+    "year": 2022,
+    "overall_kpi": 3.6,
+    "manager_id": "E089"
+  },
+  {
+    "emp_id": "E091",
+    "year": 2023,
+    "overall_kpi": 3.5,
+    "manager_id": "E089"
+  },
+  {
+    "emp_id": "E091",
+    "year": 2024,
+    "overall_kpi": 3.6,
+    "manager_id": "E089"
+  },
+  {
+    "emp_id": "E091",
+    "year": 2025,
+    "overall_kpi": 3.4,
+    "manager_id": "E089"
+  },
+  {
+    "emp_id": "E092",
+    "year": 2021,
+    "overall_kpi": 3.9,
+    "manager_id": "E088"
+  },
+  {
+    "emp_id": "E092",
+    "year": 2022,
+    "overall_kpi": 3.7,
+    "manager_id": "E088"
+  },
+  {
+    "emp_id": "E092",
+    "year": 2023,
+    "overall_kpi": 3.5,
+    "manager_id": "E088"
+  },
+  {
+    "emp_id": "E092",
+    "year": 2024,
+    "overall_kpi": 3.7,
+    "manager_id": "E088"
+  },
+  {
+    "emp_id": "E092",
+    "year": 2025,
+    "overall_kpi": 3.3,
+    "manager_id": "E088"
+  },
+  {
+    "emp_id": "E093",
+    "year": 2022,
+    "overall_kpi": 3.4,
+    "manager_id": "E090"
+  },
+  {
+    "emp_id": "E093",
+    "year": 2023,
+    "overall_kpi": 3.6,
+    "manager_id": "E090"
+  },
+  {
+    "emp_id": "E093",
+    "year": 2024,
+    "overall_kpi": 3.2,
+    "manager_id": "E090"
+  },
+  {
+    "emp_id": "E093",
+    "year": 2025,
+    "overall_kpi": 3.7,
+    "manager_id": "E090"
+  },
+  {
+    "emp_id": "E094",
+    "year": 2021,
+    "overall_kpi": 3.2,
+    "manager_id": "E091"
+  },
+  {
+    "emp_id": "E094",
+    "year": 2022,
+    "overall_kpi": 2.9,
+    "manager_id": "E091"
+  },
+  {
+    "emp_id": "E094",
+    "year": 2023,
+    "overall_kpi": 3.1,
+    "manager_id": "E091"
+  },
+  {
+    "emp_id": "E094",
+    "year": 2024,
+    "overall_kpi": 3.4,
+    "manager_id": "E091"
+  },
+  {
+    "emp_id": "E094",
+    "year": 2025,
+    "overall_kpi": 3.2,
+    "manager_id": "E091"
+  },
+  {
+    "emp_id": "E095",
+    "year": 2024,
+    "overall_kpi": 4.1,
+    "manager_id": "E091"
+  },
+  {
+    "emp_id": "E095",
+    "year": 2025,
+    "overall_kpi": 3.4,
+    "manager_id": "E091"
+  },
+  {
+    "emp_id": "E096",
+    "year": 2022,
+    "overall_kpi": 4.3,
+    "manager_id": "E093"
+  },
+  {
+    "emp_id": "E096",
+    "year": 2023,
+    "overall_kpi": 3.9,
+    "manager_id": "E093"
+  },
+  {
+    "emp_id": "E096",
+    "year": 2024,
+    "overall_kpi": 3.9,
+    "manager_id": "E093"
+  },
+  {
+    "emp_id": "E096",
+    "year": 2025,
+    "overall_kpi": 4.0,
+    "manager_id": "E093"
+  },
+  {
+    "emp_id": "E097",
+    "year": 2024,
+    "overall_kpi": 3.3,
+    "manager_id": "E094"
+  },
+  {
+    "emp_id": "E097",
+    "year": 2025,
+    "overall_kpi": 3.7,
+    "manager_id": "E094"
+  },
+  {
+    "emp_id": "E098",
+    "year": 2023,
+    "overall_kpi": 3.8,
+    "manager_id": "E092"
+  },
+  {
+    "emp_id": "E098",
+    "year": 2024,
+    "overall_kpi": 3.6,
+    "manager_id": "E092"
+  },
+  {
+    "emp_id": "E098",
+    "year": 2025,
+    "overall_kpi": 3.2,
+    "manager_id": "E092"
+  },
+  {
+    "emp_id": "E099",
+    "year": 2023,
+    "overall_kpi": 4.5,
+    "manager_id": "E005"
+  },
+  {
+    "emp_id": "E099",
+    "year": 2024,
+    "overall_kpi": 4.3,
+    "manager_id": "E005"
+  },
+  {
+    "emp_id": "E099",
+    "year": 2025,
+    "overall_kpi": 3.9,
+    "manager_id": "E005"
+  },
+  {
+    "emp_id": "E100",
+    "year": 2024,
+    "overall_kpi": 3.9,
+    "manager_id": "E006"
+  },
+  {
+    "emp_id": "E100",
+    "year": 2025,
+    "overall_kpi": 3.6,
+    "manager_id": "E006"
   }
 ]

@@ -10,9 +10,11 @@ Engineering and Finance are generated from a fixed random seed.
 
 import json
 import random
+from datetime import date
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent
+AS_OF = date(2026, 12, 4)  # demo day; tenure is measured to this date
 YEARS = [2021, 2022, 2023, 2024, 2025]
 COMPETENCIES = ["Leadership", "Stakeholder Management", "Strategic Thinking",
                 "People Development", "Domain Expertise", "Decision Making"]
@@ -25,7 +27,9 @@ def add(emp_id, name, role, grade, dept, manager, joined, years_exp, years_role,
         mobility=True, target_role=None):
     employees.append({
         "emp_id": emp_id, "name": name, "current_role": role, "grade": grade, "department": dept,
-        "location": location, "date_of_joining": joined, "years_total_experience": years_exp,
+        "location": location, "date_of_joining": joined,
+        "years_at_company": round((AS_OF - date.fromisoformat(joined)).days / 365.25, 1),
+        "level_rank": int(grade[1:]), "years_total_experience": years_exp,
         "years_in_role": years_role, "years_leading_people": years_lead, "team_size_managed": team_size,
         "manager_id": manager, "potential": potential, "aspiration_senior_role": aspiration,
         "target_role": target_role if aspiration else None, "mobility": mobility,
@@ -127,7 +131,96 @@ for dept, prefix, head_title, dept_skills, cities in DEPTS:
             [round(min(5, max(2.5, base + drift * k + rng.uniform(-0.2, 0.2))), 1) for k in range(n_years)],
             location=rng.choice(cities), target_role=head_title)
 
-heads = {e["department"]: e["emp_id"] for e in employees if e["grade"] == "L7"}
+# ---------------------------------------------------------------------------------------------
+# Wider organisation, so the data has 100 people across L1-L7.
+# Uses its own random seed so the people above don't change. New people in the three existing
+# departments are L4 and below, so they are never in an R1-R3 candidate pool (eligible: L5, L6).
+# Every new joiner is more recent than the R1-R3 holders, so R1-R3 stay the highest key-person risk.
+TOTAL_EMPLOYEES = 100
+rng2 = random.Random(4122026)
+FIRST2 = ["Amit", "Rhea", "Sanjay", "Kriti", "Vivek", "Meghna", "Arvind", "Isha", "Prakash", "Sonal",
+          "Ravi", "Farah", "Yash", "Neelam", "Kiran", "Zoya", "Sachin", "Anjali", "Dev", "Preeti",
+          "Hemant", "Uma", "Naveen", "Smita", "Alok", "Geeta", "Rakesh", "Monika", "Imran", "Leela",
+          "Suresh", "Asha", "Vinay", "Rekha", "Om", "Seema", "Ajay", "Tara", "Pankaj", "Mira"]
+LAST2 = ["Bose", "Kamath", "Rastogi", "Thakur", "Mishra", "Patil", "Joshi", "Iqbal", "Gill", "Fernandes",
+         "Rao", "Shah", "Das", "Kohli", "Mathur", "Nambiar", "Sood", "Pandey", "Bhatt", "Chauhan"]
+taken = {e["name"] for e in employees}
+pool2 = [f"{f} {l}" for f in FIRST2 for l in LAST2 if f"{f} {l}" not in taken]
+rng2.shuffle(pool2)
+name_iter2 = iter(pool2)
+SKILLS2 = {
+    "Human Resources": ["HR Analytics", "Employee Relations", "Talent Acquisition"],
+    "Marketing": ["Brand Strategy", "Digital Marketing", "Market Research"],
+    "Operations": ["Process Excellence", "Vendor Management", "Supply Planning"],
+    "Customer Success": ["Account Management", "Customer Analytics", "Escalation Handling"],
+    "Product": ["Product Discovery", "Roadmapping", "User Research"],
+    "Sales Operations": ["CRM Analytics", "Sales Forecasting"],
+    "Engineering": ["System Design", "Cloud Architecture"],
+    "Finance": ["Financial Planning", "IFRS Reporting"],
+}
+CITIES = ["Bengaluru", "Pune", "Mumbai", "Hyderabad", "Chennai", "Gurugram"]
+TITLE = {"L7": "Head of {d}", "L6": "Senior Manager, {d}", "L5": "Manager, {d}", "L4": "Lead, {d}",
+         "L3": "Senior Associate, {d}", "L2": "Associate, {d}", "L1": "Trainee, {d}"}
+# (min, max) years at the company for each level; all below the R1-R3 holders (12+ years)
+TENURE = {"L7": (8, 11), "L6": (5, 10), "L5": (3, 9), "L4": (2, 7), "L3": (1, 5), "L2": (0.5, 3), "L1": (0.1, 1)}
+EXPERIENCE_GAP = {"L7": 6, "L6": 5, "L5": 3, "L4": 2, "L3": 1, "L2": 0, "L1": 0}
+old_kpi_count = len(kpis)
+
+
+def add_generated(dept, grade, manager):
+    emp_id = f"E{len(employees) + 1:03d}"
+    years = round(rng2.uniform(*TENURE[grade]), 1)
+    joined = date.fromordinal(AS_OF.toordinal() - int(years * 365.25)).isoformat()
+    lvl = int(grade[1:])
+    lead = max(0, lvl - 4) * rng2.randint(1, 3)
+    base = rng2.uniform(3.0, 4.3)
+    n_years = min(5, max(1, int(years)))
+    add(emp_id, next(name_iter2), TITLE[grade].format(d=dept), grade, dept, manager, joined,
+        int(years) + EXPERIENCE_GAP[grade] + rng2.randint(0, 3), min(int(years) or 1, rng2.randint(1, 5)), lead,
+        lead * 2 if lead else 0, rng2.choice(["High", "Medium", "Medium", "Low"]), rng2.random() > 0.4,
+        [round(min(4.5, rng2.uniform(1.5 + 0.3 * lvl, 2.5 + 0.3 * lvl)) * 2) / 2 for _ in COMPETENCIES],
+        [(sk, rng2.choice(["Foundation", "Intermediate", "Advanced"])) for sk in rng2.sample(SKILLS2[dept], 2)],
+        [round(min(5, max(2.5, base + rng2.uniform(-0.3, 0.3))), 1) for _ in range(n_years)],
+        location=rng2.choice(CITIES), target_role=None)
+    return emp_id
+
+
+# New departments: a full L7 to L1 pyramid (12 people each)
+for dept in ["Human Resources", "Marketing", "Operations", "Customer Success", "Product"]:
+    head = add_generated(dept, "L7", None)
+    seniors = [add_generated(dept, "L6", head) for _ in range(2)]
+    managers = [add_generated(dept, "L5", seniors[i % 2]) for i in range(3)]
+    leads = [add_generated(dept, "L4", managers[i % 3]) for i in range(2)]
+    for g in ["L3", "L3", "L2", "L2"]:
+        add_generated(dept, g, rng2.choice(managers + leads))
+
+# Existing departments: junior staff (L4 and below) under the L5 managers, up to 100 in total
+juniors = [e["emp_id"] for e in employees if e["grade"] == "L5" and e["department"] in
+           ("Sales Operations", "Engineering", "Finance")]
+i = 0
+while len(employees) < TOTAL_EMPLOYEES:
+    mgr = next(e for e in employees if e["emp_id"] == juniors[i % len(juniors)])
+    add_generated(mgr["department"], ["L4", "L3", "L2", "L1"][i % 4], mgr["emp_id"])
+    i += 1
+
+# Keep each year's company KPI average (used for manager calibration) exactly as before, so the
+# new people don't shift anyone's calibrated KPI. Nudge new scores by 0.1 until the 2dp average matches.
+for year in YEARS:
+    old = [k["overall_kpi"] for k in kpis[:old_kpi_count] if k["year"] == year]
+    target = round(sum(old) / len(old), 2)
+    new = [k for k in kpis[old_kpi_count:] if k["year"] == year]
+    j = 0
+    while new and round(sum(k["overall_kpi"] for k in kpis if k["year"] == year)
+                        / sum(1 for k in kpis if k["year"] == year), 2) != target:
+        avg_now = sum(k["overall_kpi"] for k in kpis if k["year"] == year) / sum(1 for k in kpis if k["year"] == year)
+        k = new[j % len(new)]
+        step = -0.1 if avg_now > target else 0.1
+        if 2.5 <= round(k["overall_kpi"] + step, 1) <= 5:
+            k["overall_kpi"] = round(k["overall_kpi"] + step, 1)
+        j += 1
+
+heads = {e["department"]: e["emp_id"] for e in employees if e["grade"] == "L7" and e["manager_id"] is None
+         and e["department"] in ("Sales Operations", "Engineering", "Finance")}
 roles = [
     {"role_id": "R1", "title": HSO, "department": SO, "grade": "L7", "incumbent_emp_id": heads[SO],
      "criticality": "High", "status": "Notice"},

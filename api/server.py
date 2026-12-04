@@ -82,6 +82,36 @@ def _calibration():
 CALIBRATION = _calibration()
 
 
+HIGH_RISK_MIN_YEARS = 5      # more than this many years at the company
+HIGH_RISK_MIN_LEVEL = 5      # top 3 levels: L5, L6, L7
+
+
+def high_risk_roles(department=None):
+    """Roles whose holder has more than 5 years at the company and is in the top 3 levels (L5-L7).
+    R1-R3 are the critical positions and always come first; every other match is 'High'."""
+    by_holder = {r["incumbent_emp_id"]: r for r in ROLES.values()}
+    out = []
+    for e in EMPLOYEES.values():
+        if e["years_at_company"] <= HIGH_RISK_MIN_YEARS or e["level_rank"] < HIGH_RISK_MIN_LEVEL:
+            continue
+        if department and department.strip().lower() not in e["department"].lower():
+            continue
+        role = by_holder.get(e["emp_id"])
+        out.append({
+            "role_id": role["role_id"] if role else None,
+            "role_title": e["current_role"], "department": e["department"],
+            "holder_emp_id": e["emp_id"], "holder_name": e["name"], "level": e["grade"],
+            "years_at_company": e["years_at_company"],
+            "risk_level": "Critical" if role else "High",
+            "holder_status": role["status"] if role else "Active",
+            "has_succession_plan_profile": bool(role),
+            "reason": f"{e['years_at_company']} years at the company (more than {HIGH_RISK_MIN_YEARS}) "
+                      f"and level {e['grade']} (top 3 levels)",
+        })
+    out.sort(key=lambda r: (r["role_id"] is None, r["role_id"] or "", -int(r["level"][1:]), -r["years_at_company"]))
+    return out
+
+
 def _employee_with_kpis(emp):
     hist = sorted(({"year": k["year"], "overall_kpi": k["overall_kpi"], "manager_id": k["manager_id"]}
                    for k in KPIS if k["emp_id"] == emp["emp_id"]), key=lambda h: h["year"])
@@ -244,6 +274,17 @@ class Handler(BaseHTTPRequestHandler):
             if parts == ["risk"]:
                 self.path = "/roles/risk"
                 return self.do_GET()
+            if parts in (["roles", "high-risk"], ["high-risk"]):
+                roles = high_risk_roles(arg("department") or None)
+                return self._send(200, {
+                    "rule": f"High risk = more than {HIGH_RISK_MIN_YEARS} years at the company and level L5, L6 or L7. "
+                            "R1-R3 are the critical positions with succession profiles.",
+                    "count": len(roles),
+                    "critical_count": sum(1 for r in roles if r["risk_level"] == "Critical"),
+                    "roles": roles,
+                    "summary_text": "\n".join(
+                        f"{r['risk_level']} | {r['role_id'] or '-'} | {r['role_title']} | {r['holder_name']} "
+                        f"({r['level']}, {r['years_at_company']} yrs)" for r in roles)})
             return self._send(404, {"error": "Not found", "path": url.path})
         except KeyError as exc:
             return self._send(404, {"error": f"Unknown id: {exc}"})
@@ -262,8 +303,9 @@ class Handler(BaseHTTPRequestHandler):
         # Purple Fabric API tools only send static query parameters, so the read endpoints also accept
         # POST with the values in a JSON body, e.g. POST /candidates/scored {"role_id": "R2"}.
         if parts in (["profile"], ["candidates"], ["candidates", "scored"], ["ninebox"], ["employee"],
-                     ["risk"], ["plans", "list"]):
-            args = {k: str(v) for k, v in body.items() if k in ("role_id", "emp_id", "name") and _filled(v)}
+                     ["risk"], ["plans", "list"], ["roles", "high-risk"], ["high-risk"]):
+            args = {k: str(v) for k, v in body.items()
+                    if k in ("role_id", "emp_id", "name", "department") and _filled(v)}
             route = "/plans" if parts == ["plans", "list"] else url.path
             self.path = route + ("?" + urlencode(args) if args else "")
             return self.do_GET()

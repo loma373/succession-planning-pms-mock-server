@@ -7,6 +7,8 @@
     "department": "Sales Operations",
     "location": "Bengaluru",
     "date_of_joining": "2014-06-02",
+    "years_at_company": 12.5,
+    "level_rank": 7,
     "years_total_experience": 18,
     "years_in_role": 6,
     "years_leading_people": 10,
@@ -47,6 +49,8 @@
     "department": "Sales Operations",
     "location": "Bengaluru",
     "date_of_joining": "2016-03-14",
+    "years_at_company": 10.7,
+    "level_rank": 6,
     "years_total_experience": 13,
     "years_in_role": 4,
     "years_leading_people": 5,
@@ -83,6 +87,8 @@
     "department": "Sales Operations",
     "location": "Bengaluru",
     "date_of_joining": "2017-08-21",
+    "years_at_company": 9.3,
+    "level_rank": 6,
     "years_total_experience": 12,
     "years_in_role": 3,
     "years_leading_people": 4,
@@ -119,6 +125,8 @@
     "department": "Sales Operations",
     "location": "Bengaluru",
     "date_of_joining": "2015-01-12",
+    "years_at_company": 11.9,
+    "level_rank": 6,
     "years_total_experience": 11,
     "years_in_role": 4,
     "years_leading_people": 4,
@@ -159,6 +167,8 @@
     "department": "Sales Operations",
     "location": "Bengaluru",
     "date_of_joining": "2018-07-02",
+    "years_at_company": 8.4,
+    "level_rank": 5,
     "years_total_experience": 9,
     "years_in_role": 3,
     "years_leading_people": 1,
@@ -191,6 +201,8 @@
     "department": "Sales Operations",
     "location": "Bengaluru",
     "date_of_joining": "2016-11-07",
+    "years_at_company": 10.1,
+    "level_rank": 5,
     "years_total_experience": 10,
     "years_in_role": 5,
     "years_leading_people": 3,
@@ -227,6 +239,8 @@
     "department": "Sales Operations",
     "location": "Bengaluru",
     "date_of_joining": "2019-02-18",
+    "years_at_company": 7.8,
+    "level_rank": 5,
     "years_total_experience": 7,
     "years_in_role": 2,
     "years_leading_people": 1,
@@ -259,6 +273,8 @@
     "department": "Sales Operations",
     "location": "Bengaluru",
     "date_of_joining": "2021-05-10",
+    "years_at_company": 5.6,
+    "level_rank": 4,
     "years_total_experience": 5,
     "years_in_role": 3,
     "years_leading_people": 0,
@@ -291,6 +307,8 @@
     "department": "Sales Operations",
     "location": "Bengaluru",
     "date_of_joining": "2019-09-02",
+    "years_at_company": 7.3,
+    "level_rank": 5,
     "years_total_experience": 7,
     "years_in_role": 3,
     "years_leading_people": 1,
@@ -323,6 +341,8 @@
     "department": "Sales Operations",
     "location": "Bengaluru",
     "date_of_joining": "2018-04-16",
+    "years_at_company": 8.6,
+    "level_rank": 5,
     "years_total_experience": 8,
     "years_in_role": 4,
     "years_leading_people": 2,
@@ -355,6 +375,8 @@
     "department": "Sales Operations",
     "location": "Bengaluru",
     "date_of_joining": "2020-10-05",
+    "years_at_company": 6.2,
+    "level_rank": 4,
     "years_total_experience": 5,
     "years_in_role": 4,
     "years_leading_people": 0,
@@ -387,6 +409,8 @@
     "department": "Sales Operations",
     "location": "Bengaluru",
     "date_of_joining": "2022-06-20",
+    "years_at_company": 4.5,
+    "level_rank": 4,
     "years_total_experience": 3,
     "years_in_role": 3,
     "years_leading_people": 0,
@@ -414,6 +438,8 @@
     "department": "Engineering",
     "location": "Pune",
     "date_of_joining": "2013-04-01",
+    "years_at_company": 13.7,
+    "level_rank": 7,
     "years_total_experience": 17,
     "years_in_role": 5,
     "years_leading_people": 9,
@@ -454,6 +480,8 @@
     "department": "Engineering",
     "location": "Pune",
     "date_of_joining": "2015-03-01",
+    "years_at_company": 11.8,
+    "level_rank": 6,
     "years_total_experience": 13,
     "years_in_role": 4,
     "years_leading_people": 4,
@@ -490,6 +518,8 @@
     "department": "Engineering",
     "location": "Pune",
     "date_of_joining": "2016-04-01",
+    "years_at_company": 10.7,
+    "level_rank": 6,
     "years_total_experience": 12,
     "years_in_role": 5,
     "years_leading_people": 5,
@@ -526,6 +556,8 @@
     "department": "Engineering",
     "location": "Pune",
     "date_of_joining": "2018-09-15",
+    "years_at_company": 8.2,
+    "level_rank": 5,
     "years_total_experience": 9,
     "years_in_role": 2,
     "years_leading_people": 1,
@@ -562,6 +594,8 @@
     "department": "Engineering",
     "location": "Pune",
     "date_of_joining": "2019-07-15",
+    "years_at_company": 7.4,
+    "level_rank": 5,
     "years_total_experience": 10,
     "years_in_role": 3,
     "years_leading_people": 2,
@@ -598,6 +632,8 @@
     "department": "Engineering",
     "location": "Pune",
     "date_of_joining": "2018-01-15",
+    "years_at_company": 8.9,
+    "level_rank": 5,
     "years_total_experience": 9,
     "years_in_role": 2,
     "years_leading_people": 2,
@@ -630,6 +666,8 @@
     "department": "Engineering",
     "location": "Bengaluru",
     "date_of_joining": "2020-05-15",
+    "years_at_company": 6.6,
+    "level_rank": 5,
     "years_total_experience": 5,
     "years_in_role": 3,
     "years_leading_people": 2,
@@ -662,6 +700,8 @@
     "department": "Engineering",
     "location": "Bengaluru",
     "date_of_joining": "2019-01-15",
+    "years_at_company": 7.9,
+    "level_rank": 5,
     "years_total_experience": 10,
     "years_in_role": 4,
     "years_leading_people": 3,
@@ -694,6 +734,8 @@
     "department": "Engineering",
     "location": "Bengaluru",
     "date_of_joining": "2019-07-15",
+    "years_at_company": 7.4,
+    "level_rank": 4,
     "years_total_experience": 6,
     "years_in_role": 3,
     "years_leading_people": 0,
@@ -726,6 +768,8 @@
     "department": "Engineering",
     "location": "Bengaluru",
     "date_of_joining": "2020-04-15",
+    "years_at_company": 6.6,
+    "level_rank": 4,
     "years_total_experience": 4,
     "years_in_role": 2,
     "years_leading_people": 0,
@@ -758,6 +802,8 @@
     "department": "Engineering",
     "location": "Pune",
     "date_of_joining": "2019-01-15",
+    "years_at_company": 7.9,
+    "level_rank": 4,
     "years_total_experience": 5,
     "years_in_role": 2,
     "years_leading_people": 0,
@@ -790,6 +836,8 @@
     "department": "Engineering",
     "location": "Bengaluru",
     "date_of_joining": "2018-08-15",
+    "years_at_company": 8.3,
+    "level_rank": 4,
     "years_total_experience": 4,
     "years_in_role": 3,
     "years_leading_people": 0,
@@ -826,6 +874,8 @@
     "department": "Engineering",
     "location": "Pune",
     "date_of_joining": "2020-07-15",
+    "years_at_company": 6.4,
+    "level_rank": 4,
     "years_total_experience": 3,
     "years_in_role": 4,
     "years_leading_people": 0,
@@ -862,6 +912,8 @@
     "department": "Finance",
     "location": "Mumbai",
     "date_of_joining": "2013-04-01",
+    "years_at_company": 13.7,
+    "level_rank": 7,
     "years_total_experience": 17,
     "years_in_role": 5,
     "years_leading_people": 9,
@@ -902,6 +954,8 @@
     "department": "Finance",
     "location": "Bengaluru",
     "date_of_joining": "2015-03-01",
+    "years_at_company": 11.8,
+    "level_rank": 6,
     "years_total_experience": 12,
     "years_in_role": 4,
     "years_leading_people": 3,
@@ -938,6 +992,8 @@
     "department": "Finance",
     "location": "Mumbai",
     "date_of_joining": "2016-04-01",
+    "years_at_company": 10.7,
+    "level_rank": 6,
     "years_total_experience": 13,
     "years_in_role": 5,
     "years_leading_people": 5,
@@ -974,6 +1030,8 @@
     "department": "Finance",
     "location": "Mumbai",
     "date_of_joining": "2020-02-15",
+    "years_at_company": 6.8,
+    "level_rank": 5,
     "years_total_experience": 5,
     "years_in_role": 2,
     "years_leading_people": 2,
@@ -1006,6 +1064,8 @@
     "department": "Finance",
     "location": "Mumbai",
     "date_of_joining": "2020-07-15",
+    "years_at_company": 6.4,
+    "level_rank": 5,
     "years_total_experience": 9,
     "years_in_role": 2,
     "years_leading_people": 3,
@@ -1042,6 +1102,8 @@
     "department": "Finance",
     "location": "Mumbai",
     "date_of_joining": "2018-08-15",
+    "years_at_company": 8.3,
+    "level_rank": 5,
     "years_total_experience": 9,
     "years_in_role": 3,
     "years_leading_people": 3,
@@ -1074,6 +1136,8 @@
     "department": "Finance",
     "location": "Mumbai",
     "date_of_joining": "2019-03-15",
+    "years_at_company": 7.7,
+    "level_rank": 5,
     "years_total_experience": 7,
     "years_in_role": 1,
     "years_leading_people": 1,
@@ -1110,6 +1174,8 @@
     "department": "Finance",
     "location": "Mumbai",
     "date_of_joining": "2018-04-15",
+    "years_at_company": 8.6,
+    "level_rank": 5,
     "years_total_experience": 7,
     "years_in_role": 1,
     "years_leading_people": 3,
@@ -1146,6 +1212,8 @@
     "department": "Finance",
     "location": "Mumbai",
     "date_of_joining": "2019-08-15",
+    "years_at_company": 7.3,
+    "level_rank": 4,
     "years_total_experience": 5,
     "years_in_role": 1,
     "years_leading_people": 0,
@@ -1182,6 +1250,8 @@
     "department": "Finance",
     "location": "Mumbai",
     "date_of_joining": "2019-07-15",
+    "years_at_company": 7.4,
+    "level_rank": 4,
     "years_total_experience": 4,
     "years_in_role": 4,
     "years_leading_people": 0,
@@ -1214,6 +1284,8 @@
     "department": "Finance",
     "location": "Bengaluru",
     "date_of_joining": "2018-01-15",
+    "years_at_company": 8.9,
+    "level_rank": 4,
     "years_total_experience": 3,
     "years_in_role": 2,
     "years_leading_people": 0,
@@ -1246,6 +1318,8 @@
     "department": "Finance",
     "location": "Mumbai",
     "date_of_joining": "2019-05-15",
+    "years_at_company": 7.6,
+    "level_rank": 4,
     "years_total_experience": 3,
     "years_in_role": 1,
     "years_leading_people": 0,
@@ -1282,6 +1356,8 @@
     "department": "Finance",
     "location": "Mumbai",
     "date_of_joining": "2018-01-15",
+    "years_at_company": 8.9,
+    "level_rank": 4,
     "years_total_experience": 4,
     "years_in_role": 1,
     "years_leading_people": 0,
@@ -1307,6 +1383,2362 @@
       {
         "skill": "Audit Management",
         "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E039",
+    "name": "Ravi Patil",
+    "current_role": "Head of Human Resources",
+    "grade": "L7",
+    "department": "Human Resources",
+    "location": "Gurugram",
+    "date_of_joining": "2018-07-11",
+    "years_at_company": 8.4,
+    "level_rank": 7,
+    "years_total_experience": 17,
+    "years_in_role": 4,
+    "years_leading_people": 3,
+    "team_size_managed": 6,
+    "manager_id": null,
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 4.5,
+      "Strategic Thinking": 4.5,
+      "People Development": 4.5,
+      "Domain Expertise": 4.0,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "Talent Acquisition",
+        "level": "Advanced"
+      },
+      {
+        "skill": "HR Analytics",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E040",
+    "name": "Vinay Bhatt",
+    "current_role": "Senior Manager, Human Resources",
+    "grade": "L6",
+    "department": "Human Resources",
+    "location": "Pune",
+    "date_of_joining": "2020-09-22",
+    "years_at_company": 6.2,
+    "level_rank": 6,
+    "years_total_experience": 11,
+    "years_in_role": 1,
+    "years_leading_people": 4,
+    "team_size_managed": 8,
+    "manager_id": "E039",
+    "potential": "Medium",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 4.0,
+      "People Development": 3.5,
+      "Domain Expertise": 4.0,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "Talent Acquisition",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "HR Analytics",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E041",
+    "name": "Mira Pandey",
+    "current_role": "Senior Manager, Human Resources",
+    "grade": "L6",
+    "department": "Human Resources",
+    "location": "Gurugram",
+    "date_of_joining": "2020-01-10",
+    "years_at_company": 6.9,
+    "level_rank": 6,
+    "years_total_experience": 14,
+    "years_in_role": 1,
+    "years_leading_people": 2,
+    "team_size_managed": 4,
+    "manager_id": "E039",
+    "potential": "High",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 4.0,
+      "People Development": 4.0,
+      "Domain Expertise": 4.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Talent Acquisition",
+        "level": "Advanced"
+      },
+      {
+        "skill": "HR Analytics",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E042",
+    "name": "Rekha Shah",
+    "current_role": "Manager, Human Resources",
+    "grade": "L5",
+    "department": "Human Resources",
+    "location": "Mumbai",
+    "date_of_joining": "2021-03-24",
+    "years_at_company": 5.7,
+    "level_rank": 5,
+    "years_total_experience": 9,
+    "years_in_role": 5,
+    "years_leading_people": 2,
+    "team_size_managed": 4,
+    "manager_id": "E040",
+    "potential": "High",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.5,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "HR Analytics",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Employee Relations",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E043",
+    "name": "Tara Shah",
+    "current_role": "Manager, Human Resources",
+    "grade": "L5",
+    "department": "Human Resources",
+    "location": "Pune",
+    "date_of_joining": "2021-04-29",
+    "years_at_company": 5.6,
+    "level_rank": 5,
+    "years_total_experience": 9,
+    "years_in_role": 5,
+    "years_leading_people": 1,
+    "team_size_managed": 2,
+    "manager_id": "E041",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.5,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Employee Relations",
+        "level": "Foundation"
+      },
+      {
+        "skill": "HR Analytics",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E044",
+    "name": "Kriti Pandey",
+    "current_role": "Manager, Human Resources",
+    "grade": "L5",
+    "department": "Human Resources",
+    "location": "Bengaluru",
+    "date_of_joining": "2019-01-10",
+    "years_at_company": 7.9,
+    "level_rank": 5,
+    "years_total_experience": 12,
+    "years_in_role": 1,
+    "years_leading_people": 1,
+    "team_size_managed": 2,
+    "manager_id": "E040",
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.0,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "HR Analytics",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Talent Acquisition",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E045",
+    "name": "Imran Mathur",
+    "current_role": "Lead, Human Resources",
+    "grade": "L4",
+    "department": "Human Resources",
+    "location": "Chennai",
+    "date_of_joining": "2021-12-04",
+    "years_at_company": 5.0,
+    "level_rank": 4,
+    "years_total_experience": 9,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E042",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.0,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Employee Relations",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Talent Acquisition",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E046",
+    "name": "Meghna Sood",
+    "current_role": "Lead, Human Resources",
+    "grade": "L4",
+    "department": "Human Resources",
+    "location": "Pune",
+    "date_of_joining": "2024-02-16",
+    "years_at_company": 2.8,
+    "level_rank": 4,
+    "years_total_experience": 5,
+    "years_in_role": 2,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E043",
+    "potential": "Medium",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 2.5,
+      "People Development": 3.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "HR Analytics",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Employee Relations",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E047",
+    "name": "Dev Mathur",
+    "current_role": "Senior Associate, Human Resources",
+    "grade": "L3",
+    "department": "Human Resources",
+    "location": "Chennai",
+    "date_of_joining": "2025-07-11",
+    "years_at_company": 1.4,
+    "level_rank": 3,
+    "years_total_experience": 2,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E045",
+    "potential": "Low",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 2.5,
+      "Strategic Thinking": 2.5,
+      "People Development": 3.0,
+      "Domain Expertise": 2.5,
+      "Decision Making": 2.5
+    },
+    "skills": [
+      {
+        "skill": "Talent Acquisition",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Employee Relations",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E048",
+    "name": "Leela Rastogi",
+    "current_role": "Senior Associate, Human Resources",
+    "grade": "L3",
+    "department": "Human Resources",
+    "location": "Chennai",
+    "date_of_joining": "2022-06-05",
+    "years_at_company": 4.5,
+    "level_rank": 3,
+    "years_total_experience": 6,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E043",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 2.5,
+      "People Development": 3.0,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Talent Acquisition",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Employee Relations",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E049",
+    "name": "Sonal Chauhan",
+    "current_role": "Associate, Human Resources",
+    "grade": "L2",
+    "department": "Human Resources",
+    "location": "Gurugram",
+    "date_of_joining": "2025-01-10",
+    "years_at_company": 1.9,
+    "level_rank": 2,
+    "years_total_experience": 3,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E046",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 2.5,
+      "Strategic Thinking": 2.5,
+      "People Development": 2.5,
+      "Domain Expertise": 2.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "HR Analytics",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Talent Acquisition",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E050",
+    "name": "Mira Joshi",
+    "current_role": "Associate, Human Resources",
+    "grade": "L2",
+    "department": "Human Resources",
+    "location": "Chennai",
+    "date_of_joining": "2024-02-16",
+    "years_at_company": 2.8,
+    "level_rank": 2,
+    "years_total_experience": 3,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E044",
+    "potential": "Medium",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 2.0,
+      "People Development": 2.5,
+      "Domain Expertise": 3.0,
+      "Decision Making": 2.0
+    },
+    "skills": [
+      {
+        "skill": "HR Analytics",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Employee Relations",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E051",
+    "name": "Asha Kamath",
+    "current_role": "Head of Marketing",
+    "grade": "L7",
+    "department": "Marketing",
+    "location": "Chennai",
+    "date_of_joining": "2016-01-10",
+    "years_at_company": 10.9,
+    "level_rank": 7,
+    "years_total_experience": 16,
+    "years_in_role": 2,
+    "years_leading_people": 9,
+    "team_size_managed": 18,
+    "manager_id": null,
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 4.5,
+      "Strategic Thinking": 4.5,
+      "People Development": 4.5,
+      "Domain Expertise": 4.0,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "Digital Marketing",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Market Research",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E052",
+    "name": "Om Das",
+    "current_role": "Senior Manager, Marketing",
+    "grade": "L6",
+    "department": "Marketing",
+    "location": "Pune",
+    "date_of_joining": "2019-08-17",
+    "years_at_company": 7.3,
+    "level_rank": 6,
+    "years_total_experience": 14,
+    "years_in_role": 5,
+    "years_leading_people": 2,
+    "team_size_managed": 4,
+    "manager_id": "E051",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.5,
+      "Domain Expertise": 3.5,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "Market Research",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Digital Marketing",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E053",
+    "name": "Asha Kohli",
+    "current_role": "Senior Manager, Marketing",
+    "grade": "L6",
+    "department": "Marketing",
+    "location": "Gurugram",
+    "date_of_joining": "2018-06-05",
+    "years_at_company": 8.5,
+    "level_rank": 6,
+    "years_total_experience": 16,
+    "years_in_role": 1,
+    "years_leading_people": 2,
+    "team_size_managed": 4,
+    "manager_id": "E051",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 4.0,
+      "People Development": 4.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "Brand Strategy",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Market Research",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E054",
+    "name": "Rhea Pandey",
+    "current_role": "Manager, Marketing",
+    "grade": "L5",
+    "department": "Marketing",
+    "location": "Bengaluru",
+    "date_of_joining": "2023-10-29",
+    "years_at_company": 3.1,
+    "level_rank": 5,
+    "years_total_experience": 8,
+    "years_in_role": 3,
+    "years_leading_people": 2,
+    "team_size_managed": 4,
+    "manager_id": "E052",
+    "potential": "Medium",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.0,
+      "Domain Expertise": 4.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Digital Marketing",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Market Research",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E055",
+    "name": "Ajay Nambiar",
+    "current_role": "Manager, Marketing",
+    "grade": "L5",
+    "department": "Marketing",
+    "location": "Bengaluru",
+    "date_of_joining": "2023-09-23",
+    "years_at_company": 3.2,
+    "level_rank": 5,
+    "years_total_experience": 8,
+    "years_in_role": 3,
+    "years_leading_people": 2,
+    "team_size_managed": 4,
+    "manager_id": "E053",
+    "potential": "Low",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Market Research",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Digital Marketing",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E056",
+    "name": "Naveen Rao",
+    "current_role": "Manager, Marketing",
+    "grade": "L5",
+    "department": "Marketing",
+    "location": "Mumbai",
+    "date_of_joining": "2022-09-22",
+    "years_at_company": 4.2,
+    "level_rank": 5,
+    "years_total_experience": 8,
+    "years_in_role": 3,
+    "years_leading_people": 1,
+    "team_size_managed": 2,
+    "manager_id": "E052",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.0,
+      "People Development": 4.0,
+      "Domain Expertise": 4.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Digital Marketing",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Market Research",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E057",
+    "name": "Mira Kamath",
+    "current_role": "Lead, Marketing",
+    "grade": "L4",
+    "department": "Marketing",
+    "location": "Gurugram",
+    "date_of_joining": "2019-12-05",
+    "years_at_company": 7.0,
+    "level_rank": 4,
+    "years_total_experience": 9,
+    "years_in_role": 5,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E054",
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.0,
+      "People Development": 3.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Brand Strategy",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Market Research",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E058",
+    "name": "Monika Iqbal",
+    "current_role": "Lead, Marketing",
+    "grade": "L4",
+    "department": "Marketing",
+    "location": "Bengaluru",
+    "date_of_joining": "2021-03-24",
+    "years_at_company": 5.7,
+    "level_rank": 4,
+    "years_total_experience": 7,
+    "years_in_role": 4,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E055",
+    "potential": "Low",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.5,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Digital Marketing",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Brand Strategy",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E059",
+    "name": "Rakesh Iqbal",
+    "current_role": "Senior Associate, Marketing",
+    "grade": "L3",
+    "department": "Marketing",
+    "location": "Bengaluru",
+    "date_of_joining": "2023-08-17",
+    "years_at_company": 3.3,
+    "level_rank": 3,
+    "years_total_experience": 6,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E055",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 2.5,
+      "People Development": 3.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Market Research",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Digital Marketing",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E060",
+    "name": "Geeta Patil",
+    "current_role": "Senior Associate, Marketing",
+    "grade": "L3",
+    "department": "Marketing",
+    "location": "Pune",
+    "date_of_joining": "2024-04-29",
+    "years_at_company": 2.6,
+    "level_rank": 3,
+    "years_total_experience": 6,
+    "years_in_role": 2,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E058",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.0,
+      "Domain Expertise": 3.0,
+      "Decision Making": 2.5
+    },
+    "skills": [
+      {
+        "skill": "Market Research",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Digital Marketing",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E061",
+    "name": "Kiran Kohli",
+    "current_role": "Associate, Marketing",
+    "grade": "L2",
+    "department": "Marketing",
+    "location": "Mumbai",
+    "date_of_joining": "2024-09-22",
+    "years_at_company": 2.2,
+    "level_rank": 2,
+    "years_total_experience": 2,
+    "years_in_role": 2,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E057",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 2.0,
+      "People Development": 2.5,
+      "Domain Expertise": 3.0,
+      "Decision Making": 2.0
+    },
+    "skills": [
+      {
+        "skill": "Brand Strategy",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Market Research",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E062",
+    "name": "Rhea Nambiar",
+    "current_role": "Associate, Marketing",
+    "grade": "L2",
+    "department": "Marketing",
+    "location": "Bengaluru",
+    "date_of_joining": "2025-01-10",
+    "years_at_company": 1.9,
+    "level_rank": 2,
+    "years_total_experience": 1,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E058",
+    "potential": "High",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.0,
+      "Stakeholder Management": 2.5,
+      "Strategic Thinking": 2.0,
+      "People Development": 3.0,
+      "Domain Expertise": 2.5,
+      "Decision Making": 2.5
+    },
+    "skills": [
+      {
+        "skill": "Market Research",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Digital Marketing",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E063",
+    "name": "Yash Chauhan",
+    "current_role": "Head of Operations",
+    "grade": "L7",
+    "department": "Operations",
+    "location": "Gurugram",
+    "date_of_joining": "2018-02-15",
+    "years_at_company": 8.8,
+    "level_rank": 7,
+    "years_total_experience": 17,
+    "years_in_role": 5,
+    "years_leading_people": 3,
+    "team_size_managed": 6,
+    "manager_id": null,
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 4.0,
+      "People Development": 4.0,
+      "Domain Expertise": 4.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Vendor Management",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Process Excellence",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E064",
+    "name": "Ravi Kohli",
+    "current_role": "Senior Manager, Operations",
+    "grade": "L6",
+    "department": "Operations",
+    "location": "Hyderabad",
+    "date_of_joining": "2020-03-23",
+    "years_at_company": 6.7,
+    "level_rank": 6,
+    "years_total_experience": 14,
+    "years_in_role": 5,
+    "years_leading_people": 4,
+    "team_size_managed": 8,
+    "manager_id": "E063",
+    "potential": "High",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 4.0,
+      "People Development": 4.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 4.5
+    },
+    "skills": [
+      {
+        "skill": "Vendor Management",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Supply Planning",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E065",
+    "name": "Rakesh Kamath",
+    "current_role": "Senior Manager, Operations",
+    "grade": "L6",
+    "department": "Operations",
+    "location": "Hyderabad",
+    "date_of_joining": "2020-12-04",
+    "years_at_company": 6.0,
+    "level_rank": 6,
+    "years_total_experience": 14,
+    "years_in_role": 3,
+    "years_leading_people": 4,
+    "team_size_managed": 8,
+    "manager_id": "E063",
+    "potential": "Medium",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 4.0,
+      "People Development": 4.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "Process Excellence",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Supply Planning",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E066",
+    "name": "Sonal Rao",
+    "current_role": "Manager, Operations",
+    "grade": "L5",
+    "department": "Operations",
+    "location": "Mumbai",
+    "date_of_joining": "2023-10-29",
+    "years_at_company": 3.1,
+    "level_rank": 5,
+    "years_total_experience": 7,
+    "years_in_role": 3,
+    "years_leading_people": 1,
+    "team_size_managed": 2,
+    "manager_id": "E064",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 4.0,
+      "People Development": 3.5,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Vendor Management",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Supply Planning",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E067",
+    "name": "Sachin Rastogi",
+    "current_role": "Manager, Operations",
+    "grade": "L5",
+    "department": "Operations",
+    "location": "Gurugram",
+    "date_of_joining": "2019-06-05",
+    "years_at_company": 7.5,
+    "level_rank": 5,
+    "years_total_experience": 11,
+    "years_in_role": 2,
+    "years_leading_people": 2,
+    "team_size_managed": 4,
+    "manager_id": "E065",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 4.0,
+      "People Development": 4.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "Vendor Management",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Process Excellence",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E068",
+    "name": "Sachin Mishra",
+    "current_role": "Manager, Operations",
+    "grade": "L5",
+    "department": "Operations",
+    "location": "Chennai",
+    "date_of_joining": "2020-12-04",
+    "years_at_company": 6.0,
+    "level_rank": 5,
+    "years_total_experience": 9,
+    "years_in_role": 3,
+    "years_leading_people": 2,
+    "team_size_managed": 4,
+    "manager_id": "E064",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 4.0,
+      "People Development": 3.5,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Vendor Management",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Process Excellence",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E069",
+    "name": "Rekha Patil",
+    "current_role": "Lead, Operations",
+    "grade": "L4",
+    "department": "Operations",
+    "location": "Chennai",
+    "date_of_joining": "2021-03-24",
+    "years_at_company": 5.7,
+    "level_rank": 4,
+    "years_total_experience": 8,
+    "years_in_role": 3,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E066",
+    "potential": "Medium",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.5,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Vendor Management",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Process Excellence",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E070",
+    "name": "Sachin Mathur",
+    "current_role": "Lead, Operations",
+    "grade": "L4",
+    "department": "Operations",
+    "location": "Mumbai",
+    "date_of_joining": "2022-02-15",
+    "years_at_company": 4.8,
+    "level_rank": 4,
+    "years_total_experience": 8,
+    "years_in_role": 4,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E067",
+    "potential": "Low",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.5,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Process Excellence",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Supply Planning",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E071",
+    "name": "Anjali Pandey",
+    "current_role": "Senior Associate, Operations",
+    "grade": "L3",
+    "department": "Operations",
+    "location": "Bengaluru",
+    "date_of_joining": "2022-02-15",
+    "years_at_company": 4.8,
+    "level_rank": 3,
+    "years_total_experience": 7,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E066",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.0,
+      "People Development": 3.0,
+      "Domain Expertise": 2.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Supply Planning",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Vendor Management",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E072",
+    "name": "Uma Rao",
+    "current_role": "Senior Associate, Operations",
+    "grade": "L3",
+    "department": "Operations",
+    "location": "Gurugram",
+    "date_of_joining": "2025-09-22",
+    "years_at_company": 1.2,
+    "level_rank": 3,
+    "years_total_experience": 2,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E070",
+    "potential": "Medium",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.0,
+      "Domain Expertise": 2.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Process Excellence",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Vendor Management",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E073",
+    "name": "Uma Iqbal",
+    "current_role": "Associate, Operations",
+    "grade": "L2",
+    "department": "Operations",
+    "location": "Mumbai",
+    "date_of_joining": "2024-04-29",
+    "years_at_company": 2.6,
+    "level_rank": 2,
+    "years_total_experience": 5,
+    "years_in_role": 2,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E069",
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 2.0,
+      "Strategic Thinking": 2.0,
+      "People Development": 3.0,
+      "Domain Expertise": 2.5,
+      "Decision Making": 2.0
+    },
+    "skills": [
+      {
+        "skill": "Process Excellence",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Vendor Management",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E074",
+    "name": "Neelam Fernandes",
+    "current_role": "Associate, Operations",
+    "grade": "L2",
+    "department": "Operations",
+    "location": "Gurugram",
+    "date_of_joining": "2024-06-04",
+    "years_at_company": 2.5,
+    "level_rank": 2,
+    "years_total_experience": 4,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E066",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 2.5,
+      "Strategic Thinking": 2.5,
+      "People Development": 3.0,
+      "Domain Expertise": 3.0,
+      "Decision Making": 2.5
+    },
+    "skills": [
+      {
+        "skill": "Process Excellence",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Supply Planning",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E075",
+    "name": "Ajay Patil",
+    "current_role": "Head of Customer Success",
+    "grade": "L7",
+    "department": "Customer Success",
+    "location": "Gurugram",
+    "date_of_joining": "2016-01-10",
+    "years_at_company": 10.9,
+    "level_rank": 7,
+    "years_total_experience": 19,
+    "years_in_role": 1,
+    "years_leading_people": 6,
+    "team_size_managed": 12,
+    "manager_id": null,
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 4.0,
+      "People Development": 4.0,
+      "Domain Expertise": 4.0,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "Escalation Handling",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Account Management",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E076",
+    "name": "Anjali Das",
+    "current_role": "Senior Manager, Customer Success",
+    "grade": "L6",
+    "department": "Customer Success",
+    "location": "Mumbai",
+    "date_of_joining": "2018-08-17",
+    "years_at_company": 8.3,
+    "level_rank": 6,
+    "years_total_experience": 13,
+    "years_in_role": 4,
+    "years_leading_people": 6,
+    "team_size_managed": 12,
+    "manager_id": "E075",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 4.0,
+      "People Development": 4.0,
+      "Domain Expertise": 4.0,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "Escalation Handling",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Account Management",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E077",
+    "name": "Kriti Patil",
+    "current_role": "Senior Manager, Customer Success",
+    "grade": "L6",
+    "department": "Customer Success",
+    "location": "Gurugram",
+    "date_of_joining": "2019-09-23",
+    "years_at_company": 7.2,
+    "level_rank": 6,
+    "years_total_experience": 14,
+    "years_in_role": 3,
+    "years_leading_people": 2,
+    "team_size_managed": 4,
+    "manager_id": "E075",
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 4.0,
+      "People Development": 3.5,
+      "Domain Expertise": 4.0,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "Account Management",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Customer Analytics",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E078",
+    "name": "Ravi Rastogi",
+    "current_role": "Manager, Customer Success",
+    "grade": "L5",
+    "department": "Customer Success",
+    "location": "Bengaluru",
+    "date_of_joining": "2019-06-05",
+    "years_at_company": 7.5,
+    "level_rank": 5,
+    "years_total_experience": 13,
+    "years_in_role": 2,
+    "years_leading_people": 3,
+    "team_size_managed": 6,
+    "manager_id": "E076",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 4.0,
+      "People Development": 3.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Escalation Handling",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Customer Analytics",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E079",
+    "name": "Hemant Mishra",
+    "current_role": "Manager, Customer Success",
+    "grade": "L5",
+    "department": "Customer Success",
+    "location": "Hyderabad",
+    "date_of_joining": "2020-08-16",
+    "years_at_company": 6.3,
+    "level_rank": 5,
+    "years_total_experience": 11,
+    "years_in_role": 3,
+    "years_leading_people": 2,
+    "team_size_managed": 4,
+    "manager_id": "E077",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 4.0,
+      "People Development": 3.5,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Customer Analytics",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Escalation Handling",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E080",
+    "name": "Amit Kohli",
+    "current_role": "Manager, Customer Success",
+    "grade": "L5",
+    "department": "Customer Success",
+    "location": "Pune",
+    "date_of_joining": "2022-09-22",
+    "years_at_company": 4.2,
+    "level_rank": 5,
+    "years_total_experience": 7,
+    "years_in_role": 4,
+    "years_leading_people": 3,
+    "team_size_managed": 6,
+    "manager_id": "E076",
+    "potential": "High",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 3.0,
+      "Domain Expertise": 4.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Customer Analytics",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Account Management",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E081",
+    "name": "Hemant Fernandes",
+    "current_role": "Lead, Customer Success",
+    "grade": "L4",
+    "department": "Customer Success",
+    "location": "Pune",
+    "date_of_joining": "2024-02-16",
+    "years_at_company": 2.8,
+    "level_rank": 4,
+    "years_total_experience": 4,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E078",
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 2.5,
+      "People Development": 3.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Customer Analytics",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Account Management",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E082",
+    "name": "Rakesh Bose",
+    "current_role": "Lead, Customer Success",
+    "grade": "L4",
+    "department": "Customer Success",
+    "location": "Pune",
+    "date_of_joining": "2021-10-29",
+    "years_at_company": 5.1,
+    "level_rank": 4,
+    "years_total_experience": 9,
+    "years_in_role": 4,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E079",
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.0,
+      "People Development": 3.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Customer Analytics",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Account Management",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E083",
+    "name": "Prakash Shah",
+    "current_role": "Senior Associate, Customer Success",
+    "grade": "L3",
+    "department": "Customer Success",
+    "location": "Chennai",
+    "date_of_joining": "2023-10-29",
+    "years_at_company": 3.1,
+    "level_rank": 3,
+    "years_total_experience": 6,
+    "years_in_role": 3,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E080",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.0,
+      "People Development": 3.0,
+      "Domain Expertise": 2.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Account Management",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Escalation Handling",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E084",
+    "name": "Dev Chauhan",
+    "current_role": "Senior Associate, Customer Success",
+    "grade": "L3",
+    "department": "Customer Success",
+    "location": "Gurugram",
+    "date_of_joining": "2023-04-30",
+    "years_at_company": 3.6,
+    "level_rank": 3,
+    "years_total_experience": 5,
+    "years_in_role": 3,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E078",
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.0,
+      "People Development": 2.5,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Customer Analytics",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Account Management",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E085",
+    "name": "Preeti Das",
+    "current_role": "Associate, Customer Success",
+    "grade": "L2",
+    "department": "Customer Success",
+    "location": "Hyderabad",
+    "date_of_joining": "2024-09-22",
+    "years_at_company": 2.2,
+    "level_rank": 2,
+    "years_total_experience": 5,
+    "years_in_role": 2,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E082",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 2.5,
+      "People Development": 2.5,
+      "Domain Expertise": 2.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Escalation Handling",
+        "level": "Foundation"
+      },
+      {
+        "skill": "Customer Analytics",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E086",
+    "name": "Vinay Pandey",
+    "current_role": "Associate, Customer Success",
+    "grade": "L2",
+    "department": "Customer Success",
+    "location": "Hyderabad",
+    "date_of_joining": "2025-07-11",
+    "years_at_company": 1.4,
+    "level_rank": 2,
+    "years_total_experience": 1,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E082",
+    "potential": "Medium",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 2.5,
+      "People Development": 3.0,
+      "Domain Expertise": 3.0,
+      "Decision Making": 2.0
+    },
+    "skills": [
+      {
+        "skill": "Account Management",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Escalation Handling",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E087",
+    "name": "Preeti Sood",
+    "current_role": "Head of Product",
+    "grade": "L7",
+    "department": "Product",
+    "location": "Pune",
+    "date_of_joining": "2016-06-04",
+    "years_at_company": 10.5,
+    "level_rank": 7,
+    "years_total_experience": 16,
+    "years_in_role": 3,
+    "years_leading_people": 3,
+    "team_size_managed": 6,
+    "manager_id": null,
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.5,
+      "Stakeholder Management": 4.0,
+      "Strategic Thinking": 3.5,
+      "People Development": 4.0,
+      "Domain Expertise": 4.5,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "Product Discovery",
+        "level": "Advanced"
+      },
+      {
+        "skill": "User Research",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E088",
+    "name": "Alok Bhatt",
+    "current_role": "Senior Manager, Product",
+    "grade": "L6",
+    "department": "Product",
+    "location": "Mumbai",
+    "date_of_joining": "2018-02-15",
+    "years_at_company": 8.8,
+    "level_rank": 6,
+    "years_total_experience": 15,
+    "years_in_role": 3,
+    "years_leading_people": 6,
+    "team_size_managed": 12,
+    "manager_id": "E087",
+    "potential": "Medium",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 4.0,
+      "People Development": 4.5,
+      "Domain Expertise": 4.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Roadmapping",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "User Research",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E089",
+    "name": "Arvind Shah",
+    "current_role": "Senior Manager, Product",
+    "grade": "L6",
+    "department": "Product",
+    "location": "Gurugram",
+    "date_of_joining": "2018-06-05",
+    "years_at_company": 8.5,
+    "level_rank": 6,
+    "years_total_experience": 14,
+    "years_in_role": 1,
+    "years_leading_people": 2,
+    "team_size_managed": 4,
+    "manager_id": "E087",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 4.0,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 4.0,
+      "People Development": 4.0,
+      "Domain Expertise": 4.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Product Discovery",
+        "level": "Foundation"
+      },
+      {
+        "skill": "User Research",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E090",
+    "name": "Asha Mishra",
+    "current_role": "Manager, Product",
+    "grade": "L5",
+    "department": "Product",
+    "location": "Chennai",
+    "date_of_joining": "2021-06-05",
+    "years_at_company": 5.5,
+    "level_rank": 5,
+    "years_total_experience": 10,
+    "years_in_role": 1,
+    "years_leading_people": 2,
+    "team_size_managed": 4,
+    "manager_id": "E088",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 4.0,
+      "People Development": 4.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "Roadmapping",
+        "level": "Advanced"
+      },
+      {
+        "skill": "User Research",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E091",
+    "name": "Leela Shah",
+    "current_role": "Manager, Product",
+    "grade": "L5",
+    "department": "Product",
+    "location": "Chennai",
+    "date_of_joining": "2022-02-15",
+    "years_at_company": 4.8,
+    "level_rank": 5,
+    "years_total_experience": 8,
+    "years_in_role": 1,
+    "years_leading_people": 1,
+    "team_size_managed": 2,
+    "manager_id": "E089",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.5,
+      "People Development": 4.0,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Product Discovery",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Roadmapping",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E092",
+    "name": "Sonal Fernandes",
+    "current_role": "Manager, Product",
+    "grade": "L5",
+    "department": "Product",
+    "location": "Hyderabad",
+    "date_of_joining": "2020-08-16",
+    "years_at_company": 6.3,
+    "level_rank": 5,
+    "years_total_experience": 9,
+    "years_in_role": 1,
+    "years_leading_people": 1,
+    "team_size_managed": 2,
+    "manager_id": "E088",
+    "potential": "Medium",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.5,
+      "People Development": 4.0,
+      "Domain Expertise": 4.0,
+      "Decision Making": 4.0
+    },
+    "skills": [
+      {
+        "skill": "Roadmapping",
+        "level": "Advanced"
+      },
+      {
+        "skill": "User Research",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E093",
+    "name": "Farah Patil",
+    "current_role": "Lead, Product",
+    "grade": "L4",
+    "department": "Product",
+    "location": "Bengaluru",
+    "date_of_joining": "2022-04-29",
+    "years_at_company": 4.6,
+    "level_rank": 4,
+    "years_total_experience": 6,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E090",
+    "potential": "Medium",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.0,
+      "People Development": 3.5,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Roadmapping",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Product Discovery",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E094",
+    "name": "Isha Nambiar",
+    "current_role": "Lead, Product",
+    "grade": "L4",
+    "department": "Product",
+    "location": "Gurugram",
+    "date_of_joining": "2021-02-15",
+    "years_at_company": 5.8,
+    "level_rank": 4,
+    "years_total_experience": 9,
+    "years_in_role": 5,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E091",
+    "potential": "Low",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.0,
+      "People Development": 3.5,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "Product Discovery",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Roadmapping",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E095",
+    "name": "Seema Gill",
+    "current_role": "Senior Associate, Product",
+    "grade": "L3",
+    "department": "Product",
+    "location": "Gurugram",
+    "date_of_joining": "2024-08-16",
+    "years_at_company": 2.3,
+    "level_rank": 3,
+    "years_total_experience": 3,
+    "years_in_role": 2,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E091",
+    "potential": "High",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.0,
+      "People Development": 2.5,
+      "Domain Expertise": 3.5,
+      "Decision Making": 3.5
+    },
+    "skills": [
+      {
+        "skill": "User Research",
+        "level": "Advanced"
+      },
+      {
+        "skill": "Roadmapping",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E096",
+    "name": "Om Gill",
+    "current_role": "Senior Associate, Product",
+    "grade": "L3",
+    "department": "Product",
+    "location": "Hyderabad",
+    "date_of_joining": "2022-07-11",
+    "years_at_company": 4.4,
+    "level_rank": 3,
+    "years_total_experience": 5,
+    "years_in_role": 1,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E093",
+    "potential": "High",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 3.0,
+      "Strategic Thinking": 3.0,
+      "People Development": 3.0,
+      "Domain Expertise": 2.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Product Discovery",
+        "level": "Foundation"
+      },
+      {
+        "skill": "User Research",
+        "level": "Intermediate"
+      }
+    ]
+  },
+  {
+    "emp_id": "E097",
+    "name": "Monika Joshi",
+    "current_role": "Associate, Product",
+    "grade": "L2",
+    "department": "Product",
+    "location": "Hyderabad",
+    "date_of_joining": "2024-07-11",
+    "years_at_company": 2.4,
+    "level_rank": 2,
+    "years_total_experience": 3,
+    "years_in_role": 2,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E094",
+    "potential": "Medium",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.0,
+      "Stakeholder Management": 2.5,
+      "Strategic Thinking": 2.5,
+      "People Development": 3.0,
+      "Domain Expertise": 2.0,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "User Research",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "Product Discovery",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E098",
+    "name": "Rekha Bose",
+    "current_role": "Associate, Product",
+    "grade": "L2",
+    "department": "Product",
+    "location": "Gurugram",
+    "date_of_joining": "2023-12-05",
+    "years_at_company": 3.0,
+    "level_rank": 2,
+    "years_total_experience": 5,
+    "years_in_role": 2,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E092",
+    "potential": "Low",
+    "aspiration_senior_role": false,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.0,
+      "Stakeholder Management": 2.0,
+      "Strategic Thinking": 2.5,
+      "People Development": 2.5,
+      "Domain Expertise": 2.5,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Product Discovery",
+        "level": "Foundation"
+      },
+      {
+        "skill": "User Research",
+        "level": "Foundation"
+      }
+    ]
+  },
+  {
+    "emp_id": "E099",
+    "name": "Zoya Das",
+    "current_role": "Lead, Sales Operations",
+    "grade": "L4",
+    "department": "Sales Operations",
+    "location": "Gurugram",
+    "date_of_joining": "2023-06-05",
+    "years_at_company": 3.5,
+    "level_rank": 4,
+    "years_total_experience": 5,
+    "years_in_role": 3,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E005",
+    "potential": "High",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 3.0,
+      "Stakeholder Management": 3.5,
+      "Strategic Thinking": 3.0,
+      "People Development": 3.5,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Sales Forecasting",
+        "level": "Intermediate"
+      },
+      {
+        "skill": "CRM Analytics",
+        "level": "Advanced"
+      }
+    ]
+  },
+  {
+    "emp_id": "E100",
+    "name": "Tara Mathur",
+    "current_role": "Senior Associate, Sales Operations",
+    "grade": "L3",
+    "department": "Sales Operations",
+    "location": "Hyderabad",
+    "date_of_joining": "2024-12-04",
+    "years_at_company": 2.0,
+    "level_rank": 3,
+    "years_total_experience": 5,
+    "years_in_role": 2,
+    "years_leading_people": 0,
+    "team_size_managed": 0,
+    "manager_id": "E006",
+    "potential": "Low",
+    "aspiration_senior_role": true,
+    "target_role": null,
+    "mobility": true,
+    "competencies": {
+      "Leadership": 2.5,
+      "Stakeholder Management": 2.5,
+      "Strategic Thinking": 3.0,
+      "People Development": 3.0,
+      "Domain Expertise": 3.0,
+      "Decision Making": 3.0
+    },
+    "skills": [
+      {
+        "skill": "Sales Forecasting",
+        "level": "Foundation"
+      },
+      {
+        "skill": "CRM Analytics",
+        "level": "Advanced"
       }
     ]
   }

@@ -154,6 +154,16 @@ class Api(unittest.TestCase):
         self.assertEqual(self.call("/plans/list", {"role_id": "R3"})[0], 200)
         self.assertEqual(self.call("/candidates/scored", {"role_id": ""})[0], 400)
 
+    def test_high_risk_roles(self):
+        body = self.call("/roles/high-risk")[1]
+        self.assertEqual([r["role_id"] for r in body["roles"][:3]], ["R1", "R2", "R3"])
+        self.assertEqual(body["critical_count"], 3)
+        self.assertTrue(all(r["risk_level"] == "High" for r in body["roles"][3:]))
+        self.assertTrue(all(r["years_at_company"] > 5 and r["level"] in ("L5", "L6", "L7") for r in body["roles"]))
+        hr = self.call("/high-risk", {"department": "Human Resources"})[1]["roles"]
+        self.assertTrue(hr and all(r["department"] == "Human Resources" for r in hr))
+        self.assertEqual(len(server.EMPLOYEES), 100)
+
     def test_approve_by_role_without_plan_id(self):
         _, plan = self.call("/plans", {"role_id": "Engineering Manager, Platform", "candidates": []})
         self.assertEqual(plan["role_id"], "R2")

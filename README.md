@@ -16,7 +16,7 @@ tests/test_demo.py        checks the demo story and every endpoint
 ```bash
 python3 data/build_data.py          # only needed if you change the data
 python3 docs/build_docs.py          # only needed if you change the documents
-python3 -m unittest discover tests  # 21 tests
+python3 -m unittest discover tests  # 22 tests
 SN_API_KEY=pick-a-secret python3 api/server.py   # http://localhost:8080
 ```
 
@@ -49,6 +49,7 @@ so every tool that needs a value uses **POST with a JSON body**. Leave the Param
 | get_scored_candidates | POST | `/candidates/scored` | `{"role_id": "R2"}` |
 | get_employee | POST | `/employee` | `{"emp_id": "E005", "name": ""}` |
 | get_key_role_risk | GET | `/risk` | none |
+| get_high_risk_roles | POST | `/roles/high-risk` | `{"department": ""}` (optional filter). High risk = more than 5 years at the company and level L5-L7. R1-R3 first as `Critical`, the rest `High`. |
 | get_nine_box | POST | `/ninebox` | `{"role_id": "R2"}` (9-box grid: performance × potential) |
 | save_succession_plan | POST | `/plans` | `{"role_id": "", "departing_emp_id": "", "candidates": "", "development_plans": ""}` |
 | get_succession_plans | POST | `/plans/list` | `{"role_id": "R1"}` (newest first) |
@@ -99,3 +100,11 @@ Retrieval Test questions: "What competency level does Head of Sales Operations n
 9-box grid for R1: box 9 Future leader = Arjun, Priya; box 5 Core player = Meera, Karan, Neha; box 3 = Anita, Deepak; box 2 = Sunil.
 
 Also: Finance Controller (R3) has no ready-now successor, so it shows up in the risk view.
+
+## Organisation data
+
+100 fictional employees in 8 departments, levels L2 to L7. Every employee has `years_at_company`
+(to 4 December 2026) and `level_rank` (L7 = 7). 49 positions are high risk (more than 5 years and L5-L7);
+only R1, R2 and R3 are critical. People added beyond the original 38 are at L4 and below in Sales
+Operations, Engineering and Finance (so the R1-R3 candidate pools don't change) or in five new departments,
+and the company KPI averages used for calibration are unchanged.
