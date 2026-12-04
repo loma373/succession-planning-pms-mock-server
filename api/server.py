@@ -17,6 +17,14 @@ Endpoints
   GET  /plans                              list plans (optional ?role_id=R1)
   GET  /plans/{plan_id}                    one plan
   POST /plans/{plan_id}/approve            {"approved_by": "...", "comment": "..."}
+
+Query-parameter versions (use these in Purple Fabric API tools; role_id accepts R1 or the role title)
+  GET  /profile?role_id=R1
+  GET  /candidates?role_id=R1
+  GET  /candidates/scored?role_id=R1
+  GET  /employee?emp_id=E005   (or ?name=Priya)
+  GET  /risk
+  POST /plans/approve                      {"plan_id": "..." or "role_id": "R1", "approved_by": "...", "comment": "..."}
 """
 
 import json
@@ -84,6 +92,20 @@ def candidates_payload(role_id):
             if e["department"] == role["department"] and e["grade"] in profile["eligible_grades"]
             and e["emp_id"] != role["incumbent_emp_id"]]
     return {"role_id": role_id, "role": role, "profile": profile, "candidates": pool, "calibration": CALIBRATION}
+
+
+def resolve_role(value):
+    """Accepts a role ID (R1) or a role title, any case. Returns the role ID or None."""
+    if not value:
+        return None
+    v = value.strip().lower()
+    for rid, role in ROLES.items():
+        if v == rid.lower() or v == role["title"].lower():
+            return rid
+    for rid, role in ROLES.items():
+        if v in role["title"].lower():
+            return rid
+    return None
 
 
 def _read_plans():
@@ -170,11 +192,34 @@ class Handler(BaseHTTPRequestHandler):
             if parts == ["plans"]:
                 plans = list(_read_plans().values())
                 if "role_id" in q:
-                    plans = [p for p in plans if p.get("role_id") == q["role_id"][0]]
+                    rid = resolve_role(q["role_id"][0]) or q["role_id"][0]
+                    plans = [p for p in plans if p.get("role_id") == rid]
+                plans.sort(key=lambda p: p["created_at"], reverse=True)
                 return self._send(200, plans)
             if len(parts) == 2 and parts[0] == "plans":
                 plan = _read_plans().get(parts[1])
                 return self._send(200, plan) if plan else self._send(404, {"error": "No such plan"})
+            # Query-parameter versions, for tools that can't fill in path values.
+            arg = lambda name: (q.get(name) or [""])[0]
+            if parts in (["profile"], ["candidates"], ["candidates", "scored"]):
+                rid = resolve_role(arg("role_id"))
+                if not rid:
+                    return self._send(400, {"error": "role_id is required (R1, R2, R3 or the role title)",
+                                            "roles": [{"role_id": r, "title": x["title"]} for r, x in ROLES.items()]})
+                if parts == ["profile"]:
+                    return self._send(200, PROFILES[rid])
+                if parts == ["candidates"]:
+                    return self._send(200, candidates_payload(rid))
+                return self._send(200, score_candidates(candidates_payload(rid)))
+            if parts == ["employee"]:
+                emp = EMPLOYEES.get(arg("emp_id").strip().upper())
+                if not emp and arg("name"):
+                    n = arg("name").strip().lower()
+                    emp = next((e for e in EMPLOYEES.values() if n in e["name"].lower()), None)
+                return self._send(200, _employee_with_kpis(emp)) if emp else self._send(404, {"error": "No such employee; pass emp_id or name"})
+            if parts == ["risk"]:
+                self.path = "/roles/risk"
+                return self.do_GET()
             return self._send(404, {"error": "Not found", "path": url.path})
         except KeyError as exc:
             return self._send(404, {"error": f"Unknown id: {exc}"})
@@ -189,7 +234,7 @@ class Handler(BaseHTTPRequestHandler):
             plans = _read_plans()
             if parts == ["plans"]:
                 plan_id = "P-" + uuid.uuid4().hex[:6].upper()
-                plan = {"plan_id": plan_id, "role_id": body.get("role_id"),
+                plan = {"plan_id": plan_id, "role_id": resolve_role(body.get("role_id")) or body.get("role_id"),
                         "departing_emp_id": body.get("departing_emp_id"),
                         "candidates": body.get("candidates", body.get("text")),
                         "development_plans": body.get("development_plans"),
@@ -198,10 +243,18 @@ class Handler(BaseHTTPRequestHandler):
                 plans[plan_id] = plan
                 _write_plans(plans)
                 return self._send(201, plan)
-            if len(parts) == 3 and parts[0] == "plans" and parts[2] == "approve":
-                plan = plans.get(parts[1])
+            if (len(parts) == 3 and parts[0] == "plans" and parts[2] == "approve") or parts == ["plans", "approve"]:
+                plan_id = parts[1] if len(parts) == 3 else body.get("plan_id")
+                plan = plans.get(plan_id) if plan_id else None
+                if not plan and not plan_id and body.get("role_id"):
+                    # No plan ID: approve the newest pending plan for the role.
+                    rid = resolve_role(body["role_id"])
+                    pending = sorted((p for p in plans.values()
+                                      if p.get("role_id") == rid and p["status"] == "PENDING_HR_APPROVAL"),
+                                     key=lambda p: p["created_at"], reverse=True)
+                    plan = pending[0] if pending else None
                 if not plan:
-                    return self._send(404, {"error": "No such plan"})
+                    return self._send(404, {"error": "No such plan; pass plan_id, or role_id to approve the newest pending plan"})
                 if not body.get("approved_by"):
                     return self._send(400, {"error": "approved_by is required"})
                 plan.update(status="APPROVED", approved_by=body["approved_by"], approved_at=_now(),

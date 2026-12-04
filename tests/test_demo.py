@@ -105,6 +105,23 @@ class Api(unittest.TestCase):
         self.assertEqual((status, approved["status"], approved["approved_by"]), (200, "APPROVED", "HRBP Kavita"))
         self.assertEqual(self.call("/plans?role_id=R1")[1][0]["status"], "APPROVED")
 
+    def test_query_parameter_routes(self):
+        self.assertEqual(self.call("/candidates/scored?role_id=R1")[1]["shortlist"][0]["name"], "Priya Sharma")
+        self.assertEqual(self.call("/candidates/scored?role_id=head%20of%20sales%20operations")[1]["role_id"], "R1")
+        self.assertEqual(self.call("/profile?role_id=Finance%20Controller")[1]["role_id"], "R3")
+        self.assertEqual(len(self.call("/candidates?role_id=R1")[1]["candidates"]), 8)
+        self.assertEqual(self.call("/candidates")[0], 400)
+        self.assertEqual(self.call("/employee?emp_id=e005")[1]["name"], "Priya Sharma")
+        self.assertEqual(self.call("/employee?name=meera")[1]["emp_id"], "E006")
+        self.assertEqual(len(self.call("/risk")[1]), 3)
+
+    def test_approve_by_role_without_plan_id(self):
+        _, plan = self.call("/plans", {"role_id": "Engineering Manager, Platform", "candidates": []})
+        self.assertEqual(plan["role_id"], "R2")
+        status, approved = self.call("/plans/approve", {"role_id": "R2", "approved_by": "HRBP Kavita"})
+        self.assertEqual((status, approved["plan_id"], approved["status"]), (200, plan["plan_id"], "APPROVED"))
+        self.assertEqual(self.call("/plans/approve", {"role_id": "R2", "approved_by": "x"})[0], 404)
+
     def test_unknown_ids(self):
         self.assertEqual(self.call("/employees/E999")[0], 404)
         self.assertEqual(self.call("/plans/P-NOPE")[0], 404)

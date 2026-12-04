@@ -37,16 +37,21 @@ Always set `SN_API_KEY` when the URL is public, and add the header `X-API-Key: <
 
 ### API tools (Tools → Create Tool → API; one call per tool)
 
-| Tool name | Method | URL | Description to paste (the orchestrator reads this) |
+Base URL: `https://succession-navigator-pms.onrender.com` · Header on every tool: `X-API-Key: <key>`.
+URLs use query parameters, so no path templating is needed. `role_id` accepts `R1`, `R2`, `R3` or the role title.
+
+| Tool name | Method | URL | Parameters / body |
 |---|---|---|---|
-| get_role_profile | GET | `/roles/{role_id}/profile` | Returns the success profile of a senior role: competency targets, minimum KPI, experience, skills, weights and readiness bands. |
-| get_candidates | GET | `/roles/{role_id}/candidates` | Returns every eligible internal candidate for a senior role with 5 years of KPI history, competencies, skills, potential, aspiration, plus manager calibration data. Input to score_candidates. |
-| get_scored_candidates | GET | `/roles/{role_id}/candidates/scored` | Returns candidates already scored and ranked with readiness bands, gaps and explanations. Use when a ranked shortlist is needed. |
-| get_employee | GET | `/employees/{emp_id}` | Returns one employee's profile and KPI history. |
-| get_key_role_risk | GET | `/roles/risk` | Lists senior roles and whether each has a ready-now successor who wants the role. |
-| save_succession_plan | POST | `/plans` | Saves a succession plan (role_id, departing_emp_id, candidates, development_plans). Status starts as PENDING_HR_APPROVAL. |
-| get_succession_plans | GET | `/plans?role_id={role_id}` | Lists saved succession plans for a role, with status and approver. |
-| approve_plan | POST | `/plans/{plan_id}/approve` | Approves a succession plan. Body: approved_by (required), comment. Only call when an HR user explicitly approves. |
+| get_role_profile | GET | `/profile` | query `role_id` |
+| get_candidates | GET | `/candidates` | query `role_id` (input for score_candidates) |
+| get_scored_candidates | GET | `/candidates/scored` | query `role_id` |
+| get_employee | GET | `/employee` | query `emp_id` or `name` |
+| get_key_role_risk | GET | `/risk` | none |
+| save_succession_plan | POST | `/plans` | JSON body: `role_id`, `departing_emp_id`, `candidates`, `development_plans` |
+| get_succession_plans | GET | `/plans` | query `role_id` (newest first) |
+| approve_plan | POST | `/plans/approve` | JSON body: `plan_id` or `role_id` (approves the newest pending plan), `approved_by`, `comment` |
+
+The path-style URLs in `api/server.py` still work too.
 
 Role IDs: `R1` Head of Sales Operations (holder resigning), `R2` Engineering Manager Platform, `R3` Finance Controller.
 
