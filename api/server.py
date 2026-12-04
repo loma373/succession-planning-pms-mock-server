@@ -109,6 +109,17 @@ def resolve_role(value):
     return None
 
 
+def _filled(value):
+    """True unless the value is missing, None, or a blank string / empty list."""
+    if value is None:
+        return False
+    if isinstance(value, str):
+        return bool(value.strip())
+    if isinstance(value, (list, dict)):
+        return bool(value)
+    return True
+
+
 def _read_plans():
     if PLANS_FILE.exists():
         return json.loads(PLANS_FILE.read_text())
@@ -242,33 +253,58 @@ class Handler(BaseHTTPRequestHandler):
         if not self._authorised(url.path):
             return
         body = self._body()
+        # Purple Fabric tools may send values as query parameters, or send empty strings when a
+        # field isn't mapped. Merge query values in, and treat blank strings as missing.
+        for key, values in parse_qs(url.query).items():
+            if values and values[0].strip() and not _filled(body.get(key)):
+                body[key] = values[0]
         with _lock:
             plans = _read_plans()
             if parts == ["plans"]:
                 plan_id = "P-" + uuid.uuid4().hex[:6].upper()
-                plan = {"plan_id": plan_id, "role_id": resolve_role(body.get("role_id")) or body.get("role_id"),
-                        "departing_emp_id": body.get("departing_emp_id"),
-                        "candidates": body.get("candidates", body.get("text")),
-                        "development_plans": body.get("development_plans"),
+                notes = []
+                rid = resolve_role(body.get("role_id")) if _filled(body.get("role_id")) else None
+                departing = body.get("departing_emp_id") if _filled(body.get("departing_emp_id")) else None
+                if not rid and departing:
+                    rid = next((r for r, x in ROLES.items() if x["incumbent_emp_id"] == departing), None)
+                    if rid:
+                        notes.append("role_id taken from the departing employee's role")
+                if not rid and len(RESIGNATIONS) == 1:
+                    rid = RESIGNATIONS[0]["role_id"]
+                    notes.append("role_id was empty; used the open resignation")
+                if rid and not departing:
+                    departing = ROLES[rid]["incumbent_emp_id"]
+                candidates = body.get("candidates") if _filled(body.get("candidates")) else body.get("text")
+                if not _filled(candidates) and rid:
+                    scored = score_candidates(candidates_payload(rid))
+                    candidates = [{"emp_id": r["emp_id"], "name": r["name"], "fit_score": r["fit_score"],
+                                   "band": r["band"], "nine_box": r["nine_box"]["label"],
+                                   "explanation": r["explanation"]} for r in scored["shortlist"]]
+                    notes.append("candidates were empty; attached the calculated shortlist")
+                plan = {"plan_id": plan_id, "role_id": rid, "departing_emp_id": departing,
+                        "candidates": candidates,
+                        "development_plans": body.get("development_plans") if _filled(body.get("development_plans")) else None,
                         "status": "PENDING_HR_APPROVAL", "created_at": _now(),
-                        "approved_by": None, "approved_at": None, "comment": None}
+                        "approved_by": None, "approved_at": None, "comment": None, "notes": notes}
                 plans[plan_id] = plan
                 _write_plans(plans)
                 return self._send(201, plan)
             if (len(parts) == 3 and parts[0] == "plans" and parts[2] == "approve") or parts == ["plans", "approve"]:
-                plan_id = parts[1] if len(parts) == 3 else body.get("plan_id")
+                plan_id = parts[1] if len(parts) == 3 else (body.get("plan_id") if _filled(body.get("plan_id")) else None)
                 plan = plans.get(plan_id) if plan_id else None
-                if not plan and not plan_id and body.get("role_id"):
-                    # No plan ID: approve the newest pending plan for the role.
-                    rid = resolve_role(body["role_id"])
-                    pending = sorted((p for p in plans.values()
-                                      if p.get("role_id") == rid and p["status"] == "PENDING_HR_APPROVAL"),
+                if not plan and not plan_id:
+                    # No plan ID: approve the newest pending plan for the role, or the newest pending plan overall.
+                    rid = resolve_role(body.get("role_id")) if _filled(body.get("role_id")) else None
+                    pending = sorted((p for p in plans.values() if p["status"] == "PENDING_HR_APPROVAL"
+                                      and (rid is None or p.get("role_id") in (rid, None, ""))),
                                      key=lambda p: p["created_at"], reverse=True)
                     plan = pending[0] if pending else None
                 if not plan:
-                    return self._send(404, {"error": "No such plan; pass plan_id, or role_id to approve the newest pending plan"})
-                if not body.get("approved_by"):
-                    return self._send(400, {"error": "approved_by is required"})
+                    pending_ids = [p["plan_id"] for p in plans.values() if p["status"] == "PENDING_HR_APPROVAL"]
+                    return self._send(404, {"error": "No pending plan found. Save one first, or pass plan_id.",
+                                            "pending_plan_ids": pending_ids})
+                if not _filled(body.get("approved_by")):
+                    return self._send(400, {"error": "approved_by is required: the name of the HR person approving"})
                 plan.update(status="APPROVED", approved_by=body["approved_by"], approved_at=_now(),
                             comment=body.get("comment"))
                 _write_plans(plans)

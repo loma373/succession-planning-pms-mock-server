@@ -129,7 +129,20 @@ class Api(unittest.TestCase):
         self.assertEqual(plan["role_id"], "R2")
         status, approved = self.call("/plans/approve", {"role_id": "R2", "approved_by": "HRBP Kavita"})
         self.assertEqual((status, approved["plan_id"], approved["status"]), (200, plan["plan_id"], "APPROVED"))
+        # Nothing left pending for R2, so a second approval finds nothing.
         self.assertEqual(self.call("/plans/approve", {"role_id": "R2", "approved_by": "x"})[0], 404)
+
+    def test_save_with_blank_fields_infers_role_and_shortlist(self):
+        status, plan = self.call("/plans", {"role_id": "", "departing_emp_id": "", "candidates": "", "development_plans": ""})
+        self.assertEqual((status, plan["role_id"], plan["departing_emp_id"]), (201, "R1", "E001"))
+        self.assertEqual(plan["candidates"][0]["name"], "Priya Sharma")
+        self.assertIsNone(plan["development_plans"])
+        status, approved = self.call("/plans/approve", {"plan_id": "", "role_id": "", "approved_by": "HRBP Kavita"})
+        self.assertEqual((status, approved["plan_id"]), (200, plan["plan_id"]))
+
+    def test_save_with_query_parameters(self):
+        status, plan = self.call("/plans?role_id=R3&departing_emp_id=E027", {})
+        self.assertEqual((status, plan["role_id"]), (201, "R3"))
 
     def test_unknown_ids(self):
         self.assertEqual(self.call("/employees/E999")[0], 404)
