@@ -133,6 +133,15 @@ def nine_box(effective_kpi, potential):
     return {"performance": performance, "potential": potential, "box": box, "label": label}
 
 
+def _planner_query(cand, target_title, comp, exp, skills):
+    """One line with everything the Development_Planner agent needs (its only input is a Query)."""
+    gaps = [f"{g['competency']} {g['current']} vs {g['target']}" for g in comp["gaps"]] + exp["gaps"]
+    if skills["missing"]:
+        gaps.append("missing skills: " + ", ".join(skills["missing"]))
+    return (f"Candidate: {cand['name']}; current role: {cand['current_role']}; target role: {target_title}; "
+            f"gaps: {'; '.join(gaps) if gaps else 'none'}")
+
+
 def _band(score, bands):
     if score >= bands["ready_now"]:
         return "Ready now"
@@ -213,6 +222,7 @@ def score_candidates(candidates_payload, top_n=5):
             "missing_skills": skills["missing"],
             "potential": cand["potential"],
             "nine_box": nine_box(kpi["effective_kpi"], cand["potential"]),
+            "planner_query": _planner_query(cand, profile["title"], comp, exp, skills),
             "explanation": _explain(cand["name"], kpi, comp, exp, skills, cand["potential"], aspiration, band),
         })
 

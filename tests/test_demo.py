@@ -60,6 +60,12 @@ class DemoStory(unittest.TestCase):
         self.assertEqual(self.by_name["Karan Malhotra"]["nine_box"]["label"], "Core player")
         self.assertEqual(sum(len(v) for v in self.r1["nine_box_grid"].values()), len(self.r1["ranked"]))
 
+    def test_planner_query(self):
+        q = self.by_name["Priya Sharma"]["planner_query"]
+        self.assertTrue(q.startswith("Candidate: Priya Sharma; current role: Manager, Sales Analytics; target role: Head of Sales Operations"))
+        self.assertIn("Stakeholder Management 3.0 vs 4.0", q)
+        self.assertIn("missing skills: Sales Forecasting, Budgeting", q)
+
     def test_accepts_json_string_input(self):
         as_string = json.dumps(server.candidates_payload("R1"))
         self.assertEqual(score_candidates(as_string)["shortlist"][0]["name"], "Priya Sharma")
