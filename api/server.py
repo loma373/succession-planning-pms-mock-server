@@ -162,6 +162,25 @@ def high_risk_roles(department=None):
     out.sort(key=lambda r: int(r["role_id"][1:]))
     return out
 
+def _role_summary(rid, compact=False):
+    """Scored result for one role, for the all-roles endpoints. compact keeps only names, scores and bands."""
+    sc = score_candidates(candidates_payload(rid))
+    holder = EMPLOYEES[ROLES[rid]["incumbent_emp_id"]]
+    if compact:
+        return {"role_id": rid, "role_title": sc["role_title"], "risk_level": "Critical" if rid in CRITICAL_ROLE_IDS else "High",
+                "ready_now_count": sc["ready_now_count"],
+                "top_candidates": "; ".join(f"{r['name']} {r['fit_score']} {r['band']}" for r in sc["shortlist"][:3])}
+    return {"role_id": rid, "role_title": sc["role_title"], "department": ROLES[rid]["department"],
+            "risk_level": "Critical" if rid in CRITICAL_ROLE_IDS else "High",
+            "holder": f"{holder['name']} ({holder['emp_id']})", "holder_status": ROLES[rid]["status"],
+            "ready_now_count": sc["ready_now_count"], "needs_development": sc["needs_development"],
+            "shortlist_text": sc["shortlist_text"],
+            "top_candidates": [{"name": r["name"], "emp_id": r["emp_id"], "fit_score": r["fit_score"], "band": r["band"],
+                                "nine_box": r["nine_box"]["label"], "explanation": r["explanation"]}
+                               for r in sc["shortlist"][:3]],
+            "development_queue": sc["development_queue"]}
+
+
 def _employee_with_kpis(emp):
     hist = sorted(({"year": k["year"], "overall_kpi": k["overall_kpi"], "manager_id": k["manager_id"]}
                    for k in KPIS if k["emp_id"] == emp["emp_id"]), key=lambda h: h["year"])
@@ -386,6 +405,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, plan) if plan else self._send(404, {"error": "No such plan"})
             # Query-parameter versions, for tools that can't fill in path values.
             arg = lambda name: (q.get(name) or [""])[0]
+            # Static-call versions: Purple Fabric API tools can't pass the agent's input, so these need no
+            # input and return every role; the agent picks the role it needs from the result.
+            if parts in (["candidates", "scored", "critical"], ["candidates", "scored", "all"]):
+                ids = CRITICAL_ROLE_IDS if parts[-1] == "critical" else [r["role_id"] for r in high_risk_roles()]
+                return self._send(200, {"roles": [_role_summary(r, compact=parts[-1] == "all") for r in ids],
+                                        "how_to_use": "Find the entry whose role_id or role_title matches the question."})
             if parts in (["profile"], ["candidates"], ["candidates", "scored"], ["ninebox"]):
                 rid = resolve_role(arg("role_id"))
                 self._note_role(rid)

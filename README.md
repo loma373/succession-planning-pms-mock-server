@@ -16,7 +16,7 @@ tests/test_demo.py        checks the demo story and every endpoint
 ```bash
 python3 data/build_data.py          # only needed if you change the data
 python3 docs/build_docs.py          # only needed if you change the documents
-python3 -m unittest discover tests  # 26 tests
+python3 -m unittest discover tests  # 27 tests
 SN_API_KEY=pick-a-secret python3 api/server.py   # http://localhost:8080
 ```
 
@@ -84,6 +84,19 @@ A top-level value still wins over a nested one, and the body wins over the query
 The buffer is in memory only, so it empties when Render restarts the service.
 
 Role IDs: `R1` Head of Sales Operations (holder resigning), `R2` Engineering Manager Platform, `R3` Finance Controller.
+
+### Why the API tools always send the same role
+
+Purple Fabric API tools send only what was saved at design time: query parameters and the sample body are
+static, and the agent's input is not sent at all (seen in `/debug/requests`). Two ways round it:
+
+1. **Custom tool `pms_call` (recommended).** Paste `tools/pms_call.py` into Tools → Create Tool → Custom and
+   set `API_KEY` in it. The agent calls `pms_call(action, role_id=..., ...)` and the tool makes the HTTP call
+   with the real values. Actions: scored_candidates, nine_box, role_profile, employee, high_risk_roles,
+   key_role_risk, list_plans, save_plan, approve_plan.
+2. **Static API tools that need no input:** `GET /candidates/scored/critical` (R1-R3, full detail) and
+   `GET /candidates/scored/all` (all 49 high-risk roles, top 3 each). The agent picks its role from the result.
+   Read-only: saving a plan for a specific role still needs option 1.
 
 ### Custom tool: score_candidates
 

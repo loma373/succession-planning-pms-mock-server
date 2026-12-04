@@ -176,6 +176,15 @@ class Api(unittest.TestCase):
         self.assertEqual([r["role_id"] for r in self.call("/roles")[1]], ["R1", "R2", "R3"])
         self.assertEqual(len(self.call("/risk")[1]), 3)
 
+    def test_static_all_roles_endpoints(self):
+        crit = self.call("/candidates/scored/critical")[1]["roles"]
+        self.assertEqual([r["role_id"] for r in crit], ["R1", "R2", "R3"])
+        self.assertTrue(crit[0]["shortlist_text"].startswith("1. Priya Sharma"))
+        self.assertFalse(crit[1]["needs_development"])
+        every = self.call("/candidates/scored/all")[1]["roles"]
+        self.assertEqual(len(every), 49)
+        self.assertIn("Om Das", every[3]["top_candidates"])
+
     def test_approve_by_role_without_plan_id(self):
         _, plan = self.call("/plans", {"role_id": "Engineering Manager, Platform", "candidates": []})
         self.assertEqual(plan["role_id"], "R2")
