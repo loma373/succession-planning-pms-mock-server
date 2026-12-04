@@ -24,6 +24,7 @@ Query-parameter versions (use these in Purple Fabric API tools; role_id accepts 
   GET  /candidates/scored?role_id=R1
   GET  /employee?emp_id=E005   (or ?name=Priya)
   GET  /risk
+  GET  /ninebox?role_id=R1                 9-box grid of the role's candidate pool
   POST /plans/approve                      {"plan_id": "..." or "role_id": "R1", "approved_by": "...", "comment": "..."}
 """
 
@@ -201,7 +202,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, plan) if plan else self._send(404, {"error": "No such plan"})
             # Query-parameter versions, for tools that can't fill in path values.
             arg = lambda name: (q.get(name) or [""])[0]
-            if parts in (["profile"], ["candidates"], ["candidates", "scored"]):
+            if parts in (["profile"], ["candidates"], ["candidates", "scored"], ["ninebox"]):
                 rid = resolve_role(arg("role_id"))
                 if not rid:
                     return self._send(400, {"error": "role_id is required (R1, R2, R3 or the role title)",
@@ -210,7 +211,18 @@ class Handler(BaseHTTPRequestHandler):
                     return self._send(200, PROFILES[rid])
                 if parts == ["candidates"]:
                     return self._send(200, candidates_payload(rid))
-                return self._send(200, score_candidates(candidates_payload(rid)))
+                scored = score_candidates(candidates_payload(rid))
+                if parts == ["ninebox"]:
+                    return self._send(200, {
+                        "role_id": rid, "role_title": scored["role_title"],
+                        "axes": "Performance = calibrated, trend-adjusted KPI (High >= 4.0, Medium >= 3.5, else Low). "
+                                "Potential = talent review rating.",
+                        "grid": scored["nine_box_grid"],
+                        "people": [{"name": r["name"], "box": r["nine_box"]["box"], "label": r["nine_box"]["label"],
+                                    "performance": r["nine_box"]["performance"], "potential": r["nine_box"]["potential"],
+                                    "fit_score": r["fit_score"], "wants_senior_role": r["wants_senior_role"]}
+                                   for r in scored["ranked"]]})
+                return self._send(200, scored)
             if parts == ["employee"]:
                 emp = EMPLOYEES.get(arg("emp_id").strip().upper())
                 if not emp and arg("name"):

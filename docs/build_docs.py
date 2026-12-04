@@ -220,6 +220,16 @@ d.p("Some managers rate generously and others strictly. Before scoring, the diff
 d.h("3.2 Trend", 3)
 d.p("A rising KPI adds up to 0.3 to the effective KPI, and a falling KPI removes up to 0.3. A strong all-years "
     "average does not outweigh a clear recent decline.")
+d.h("3.3 The 9-box grid", 3)
+d.p("Every candidate is also placed on the 9-box grid. Performance is the calibrated, trend-adjusted KPI: High at "
+    "4.0 or above, Medium from 3.5, otherwise Low. Potential is the talent review rating. The grid is used to "
+    "discuss talent in calibration meetings; the readiness decision uses the full fit score.")
+d.table(["", "Low potential", "Medium potential", "High potential"], [
+    ["High performance", "6 Trusted professional", "8 High performer", "9 Future leader"],
+    ["Medium performance", "3 Effective contributor", "5 Core player", "7 High potential"],
+    ["Low performance", "1 Under-performer", "2 Inconsistent performer", "4 Rough diamond"]])
+d.p("Succession candidates normally come from boxes 7, 8 and 9. People in box 9 who are not ready yet get "
+    "development priority.")
 d.h("4. Readiness bands", 2)
 d.table(["Band", "Fit score", "What happens"], [
     ["Ready now", "85 or more", "Can be appointed or made acting role holder. HR confirms interest first."],

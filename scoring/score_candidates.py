@@ -15,7 +15,8 @@ Method (also described in the Talent & Succession Policy document):
   3. Experience: total years and years leading people versus the role's minimums.
   4. Skills: share of the role's required skills the candidate has.
   5. Potential: High / Medium / Low.
-  Weighted into a 0-100 fit score, then banded. Aspiration is not part of the score: it is
+  Weighted into a 0-100 fit score, then banded. Each person is also placed on the 9-box
+  grid: performance (effective KPI: High >= 4.0, Medium >= 3.5, else Low) x potential. Aspiration is not part of the score: it is
   reported separately, so HR knows whether to approach the person.
 """
 
@@ -28,6 +29,20 @@ MIN_TEAM_FOR_CALIBRATION = 3
 COMPETENCY_GAP_SCALE = 1.5
 POTENTIAL_FIT = {"High": 1.0, "Medium": 0.6, "Low": 0.25}
 KPI_FLOOR = 3.0
+
+# 9-box grid: performance (calibrated, trend-adjusted KPI) x potential (talent review rating).
+NINE_BOX_PERFORMANCE = ((4.0, "High"), (3.5, "Medium"), (float("-inf"), "Low"))
+NINE_BOX_LABELS = {
+    ("High", "High"): (9, "Future leader"),
+    ("High", "Medium"): (8, "High performer"),
+    ("High", "Low"): (6, "Trusted professional"),
+    ("Medium", "High"): (7, "High potential"),
+    ("Medium", "Medium"): (5, "Core player"),
+    ("Medium", "Low"): (3, "Effective contributor"),
+    ("Low", "High"): (4, "Rough diamond"),
+    ("Low", "Medium"): (2, "Inconsistent performer"),
+    ("Low", "Low"): (1, "Under-performer"),
+}
 
 
 def _clamp(x, lo=0.0, hi=1.0):
@@ -110,6 +125,14 @@ def _skills_component(cand, required):
     return {"fit": fit, "missing": missing}
 
 
+def nine_box(effective_kpi, potential):
+    """Places a person on the 9-box grid. Box 9 is top right (high performance, high potential)."""
+    performance = next(level for cutoff, level in NINE_BOX_PERFORMANCE if effective_kpi >= cutoff)
+    potential = potential if potential in ("High", "Medium", "Low") else "Low"
+    box, label = NINE_BOX_LABELS[(performance, potential)]
+    return {"performance": performance, "potential": potential, "box": box, "label": label}
+
+
 def _band(score, bands):
     if score >= bands["ready_now"]:
         return "Ready now"
@@ -189,11 +212,16 @@ def score_candidates(candidates_payload, top_n=5):
             "experience_gaps": exp["gaps"],
             "missing_skills": skills["missing"],
             "potential": cand["potential"],
+            "nine_box": nine_box(kpi["effective_kpi"], cand["potential"]),
             "explanation": _explain(cand["name"], kpi, comp, exp, skills, cand["potential"], aspiration, band),
         })
 
     results.sort(key=lambda r: -r["fit_score"])
     interested = [r for r in results if r["wants_senior_role"]]
+    grid = {}
+    for r in results:
+        cell = f"{r['nine_box']['box']} {r['nine_box']['label']} ({r['nine_box']['performance']} performance, {r['nine_box']['potential']} potential)"
+        grid.setdefault(cell, []).append(r["name"])
     return {
         "role_id": data["role_id"],
         "role_title": profile["title"],
@@ -204,4 +232,5 @@ def score_candidates(candidates_payload, top_n=5):
         "not_interested_but_strong": [r for r in results if not r["wants_senior_role"] and r["band"] == "Ready now"],
         "ready_now_count": sum(1 for r in interested if r["band"] == "Ready now"),
         "ready_soon_count": sum(1 for r in interested if r["band"] == "Ready in 6-12 months"),
+        "nine_box_grid": dict(sorted(grid.items(), key=lambda kv: -int(kv[0].split()[0]))),
     }

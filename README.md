@@ -47,6 +47,7 @@ URLs use query parameters, so no path templating is needed. `role_id` accepts `R
 | get_scored_candidates | GET | `/candidates/scored` | query `role_id` |
 | get_employee | GET | `/employee` | query `emp_id` or `name` |
 | get_key_role_risk | GET | `/risk` | none |
+| get_nine_box | GET | `/ninebox` | query `role_id` (9-box grid: performance × potential) |
 | save_succession_plan | POST | `/plans` | JSON body: `role_id`, `departing_emp_id`, `candidates`, `development_plans` |
 | get_succession_plans | GET | `/plans` | query `role_id` (newest first) |
 | approve_plan | POST | `/plans/approve` | JSON body: `plan_id` or `role_id` (approves the newest pending plan), `approved_by`, `comment` |
@@ -86,5 +87,7 @@ Retrieval Test questions: "What competency level does Head of Sales Operations n
 | Meera Iyer (E006) | 77.0 | Ready in 6-12 months | Higher all-years average than Priya but falling, so ranks lower |
 | Karan Malhotra (E009) | 70.7 | Ready in 6-12 months | Lenient manager: ratings corrected by −0.79 |
 | Anita Desai (E002) | 70.5 | Ready in 6-12 months | Solid but low potential |
+
+9-box grid for R1: box 9 Future leader = Arjun, Priya; box 5 Core player = Meera, Karan, Neha; box 3 = Anita, Deepak; box 2 = Sunil.
 
 Also: Finance Controller (R3) has no ready-now successor, so it shows up in the risk view.

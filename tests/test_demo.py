@@ -53,6 +53,13 @@ class DemoStory(unittest.TestCase):
     def test_finance_has_no_ready_now_successor(self):
         self.assertEqual(score_candidates(server.candidates_payload("R3"))["ready_now_count"], 0)
 
+    def test_nine_box_placement(self):
+        self.assertEqual(self.by_name["Priya Sharma"]["nine_box"]["label"], "Future leader")
+        self.assertEqual(self.by_name["Arjun Nair"]["nine_box"]["box"], 9)
+        self.assertEqual(self.by_name["Meera Iyer"]["nine_box"]["performance"], "Medium")
+        self.assertEqual(self.by_name["Karan Malhotra"]["nine_box"]["label"], "Core player")
+        self.assertEqual(sum(len(v) for v in self.r1["nine_box_grid"].values()), len(self.r1["ranked"]))
+
     def test_accepts_json_string_input(self):
         as_string = json.dumps(server.candidates_payload("R1"))
         self.assertEqual(score_candidates(as_string)["shortlist"][0]["name"], "Priya Sharma")
@@ -114,6 +121,8 @@ class Api(unittest.TestCase):
         self.assertEqual(self.call("/employee?emp_id=e005")[1]["name"], "Priya Sharma")
         self.assertEqual(self.call("/employee?name=meera")[1]["emp_id"], "E006")
         self.assertEqual(len(self.call("/risk")[1]), 3)
+        grid = self.call("/ninebox?role_id=R1")[1]
+        self.assertIn("Priya Sharma", next(v for k, v in grid["grid"].items() if k.startswith("9 ")))
 
     def test_approve_by_role_without_plan_id(self):
         _, plan = self.call("/plans", {"role_id": "Engineering Manager, Platform", "candidates": []})
