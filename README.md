@@ -54,6 +54,12 @@ URLs use query parameters, so no path templating is needed. `role_id` accepts `R
 
 The path-style URLs in `api/server.py` still work too.
 
+Reset saved plans before the demo (don't add this as a Purple Fabric tool):
+
+```bash
+curl -X DELETE -H "X-API-Key: $SN_API_KEY" https://succession-navigator-pms.onrender.com/plans
+```
+
 Role IDs: `R1` Head of Sales Operations (holder resigning), `R2` Engineering Manager Platform, `R3` Finance Controller.
 
 ### Custom tool: score_candidates

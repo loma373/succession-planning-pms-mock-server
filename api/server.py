@@ -17,6 +17,7 @@ Endpoints
   GET  /plans                              list plans (optional ?role_id=R1)
   GET  /plans/{plan_id}                    one plan
   POST /plans/{plan_id}/approve            {"approved_by": "...", "comment": "..."}
+  DELETE /plans                            clear all saved plans (reset before a demo)
 
 Query-parameter versions (use these in Purple Fabric API tools; role_id accepts R1 or the role title)
   GET  /profile?role_id=R1
@@ -309,6 +310,18 @@ class Handler(BaseHTTPRequestHandler):
                             comment=body.get("comment"))
                 _write_plans(plans)
                 return self._send(200, plan)
+        return self._send(404, {"error": "Not found", "path": url.path})
+
+    def do_DELETE(self):
+        """DELETE /plans clears all saved plans (for resetting before a demo). Not meant as an agent tool."""
+        url = urlparse(self.path)
+        if not self._authorised(url.path):
+            return
+        if [p for p in url.path.split("/") if p] == ["plans"]:
+            with _lock:
+                count = len(_read_plans())
+                _write_plans({})
+            return self._send(200, {"deleted": count})
         return self._send(404, {"error": "Not found", "path": url.path})
 
     def log_message(self, fmt, *args):

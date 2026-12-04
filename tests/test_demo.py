@@ -144,6 +144,13 @@ class Api(unittest.TestCase):
         status, plan = self.call("/plans?role_id=R3&departing_emp_id=E027", {})
         self.assertEqual((status, plan["role_id"]), (201, "R3"))
 
+    def test_zz_delete_clears_plans(self):
+        self.call("/plans", {"role_id": "R1"})
+        req = urllib.request.Request(self.base + "/plans", method="DELETE", headers={"X-API-Key": "test-key"})
+        with urllib.request.urlopen(req) as r:
+            self.assertGreater(json.loads(r.read())["deleted"], 0)
+        self.assertEqual(self.call("/plans")[1], [])
+
     def test_unknown_ids(self):
         self.assertEqual(self.call("/employees/E999")[0], 404)
         self.assertEqual(self.call("/plans/P-NOPE")[0], 404)
