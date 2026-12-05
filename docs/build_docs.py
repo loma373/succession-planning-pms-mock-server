@@ -208,9 +208,11 @@ d.h("2.1 High-risk and critical positions", 3)
 d.p("A position is high risk when its holder has been with the company for more than 5 years and is in one of the "
     "top 3 levels (L5, L6 or L7). Losing such a person takes long company knowledge with them. HR reviews the list "
     "of high-risk positions every quarter.")
-d.p("Critical positions are the high-risk senior roles that have a formal success profile and a succession plan: "
-    "R1 Head of Sales Operations, R2 Engineering Manager, Platform, and R3 Finance Controller. Only these three are "
-    "critical. Other high-risk positions are watched and get a success profile when they become critical.")
+d.p("A position is critical when its holder is at the top level (L7) and has been with the company for more "
+    "than 5 years. Criticality follows this rule, not a fixed list: a role becomes critical as soon as its holder "
+    "meets it. Today that covers R1 Head of Sales Operations, R2 Engineering Manager, Platform, R3 Finance "
+    "Controller and the Heads of Marketing, Customer Success, Product, Operations and Human Resources. "
+    "Every critical position must have a success profile and a succession plan.")
 d.h("3. How candidates are assessed", 2)
 d.p("Candidates come from the same department, in the eligible grades for the role. Each candidate gets a fit "
     "score from 0 to 100 made of five weighted parts:")

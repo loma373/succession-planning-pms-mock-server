@@ -105,11 +105,16 @@ CALIBRATION = _calibration()
 
 HIGH_RISK_MIN_YEARS = 5      # more than this many years at the company
 HIGH_RISK_MIN_LEVEL = 5      # top 3 levels: L5, L6, L7
-CRITICAL_ROLE_IDS = list(ROLES)  # R1-R3 from roles.json: the only critical positions
+CRITICAL_MIN_YEARS = 5       # critical = more than this many years at the company ...
+CRITICAL_LEVEL = 7           # ... and the holder is at L7
 
 
 def _is_high_risk(e):
     return e["years_at_company"] > HIGH_RISK_MIN_YEARS and e["level_rank"] >= HIGH_RISK_MIN_LEVEL
+
+
+def _is_critical(e):
+    return e["years_at_company"] > CRITICAL_MIN_YEARS and e["level_rank"] >= CRITICAL_LEVEL
 
 
 def _register_high_risk_roles():
@@ -137,10 +142,15 @@ def _register_high_risk_roles():
 
 _register_high_risk_roles()
 
+# Critical positions follow the rule (L7 holder with more than 5 years at the company), not a fixed list.
+# Ordered by role ID: R1-R3 (formal profiles) first, then generated L7 roles.
+CRITICAL_ROLE_IDS = [rid for rid, r in ROLES.items() if _is_critical(EMPLOYEES[r["incumbent_emp_id"]])]
+CRITICAL_RULE = f"Critical = level L{CRITICAL_LEVEL} and more than {CRITICAL_MIN_YEARS} years at the company."
+
 
 def high_risk_roles(department=None):
     """Roles whose holder has more than 5 years at the company and is in the top 3 levels (L5-L7).
-    R1-R3 are the critical positions and come first; every other match is 'High'. All have a role_id."""
+    Those whose holder is L7 with more than 5 years are 'Critical'; the rest are 'High'. All have a role_id."""
     out = []
     for rid, role in ROLES.items():
         e = EMPLOYEES[role["incumbent_emp_id"]]
@@ -155,9 +165,11 @@ def high_risk_roles(department=None):
             "years_at_company": e["years_at_company"],
             "risk_level": "Critical" if critical else "High",
             "holder_status": role["status"],
-            "success_profile": "formal" if critical else "generated",
-            "reason": f"{e['years_at_company']} years at the company (more than {HIGH_RISK_MIN_YEARS}) "
-                      f"and level {e['grade']} (top 3 levels)",
+            "success_profile": "generated" if PROFILES[rid].get("generated") else "formal",
+            "reason": (f"Critical: level {e['grade']} and {e['years_at_company']} years at the company "
+                       f"(more than {CRITICAL_MIN_YEARS})" if critical else
+                       f"{e['years_at_company']} years at the company (more than {HIGH_RISK_MIN_YEARS}) "
+                       f"and level {e['grade']} (top 3 levels)"),
         })
     out.sort(key=lambda r: int(r["role_id"][1:]))
     return out
@@ -446,9 +458,9 @@ class Handler(BaseHTTPRequestHandler):
                 rid = resolve_role(arg("role_id"))
                 self._note_role(rid)
                 if not rid:
-                    return self._send(400, {"error": "role_id is required (R1, R2, R3 or the role title)",
+                    return self._send(400, {"error": "role_id is required (a role ID such as R1, or the role title)",
                                             "roles": [{"role_id": r, "title": ROLES[r]["title"]} for r in CRITICAL_ROLE_IDS],
-                                            "more": "Other high-risk roles (R4 onwards) are listed by /roles/high-risk"})
+                                            "more": "These are the critical roles; all high-risk roles are listed by /roles/high-risk"})
                 if parts == ["profile"]:
                     return self._send(200, PROFILES[rid])
                 if parts == ["candidates"]:
@@ -480,7 +492,7 @@ class Handler(BaseHTTPRequestHandler):
                 roles = high_risk_roles(arg("department") or None)
                 return self._send(200, {
                     "rule": f"High risk = more than {HIGH_RISK_MIN_YEARS} years at the company and level L5, L6 or L7. "
-                            "R1-R3 are the critical positions; every role here has a role_id usable for scoring and plans.",
+                            f"{CRITICAL_RULE} Every role here has a role_id usable for scoring and plans.",
                     "count": len(roles),
                     "critical_count": sum(1 for r in roles if r["risk_level"] == "Critical"),
                     "roles": roles,

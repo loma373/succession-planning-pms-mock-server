@@ -94,7 +94,7 @@ static, and the agent's input is not sent at all (seen in `/debug/requests`). Tw
    set `API_KEY` in it. The agent calls `pms_call(action, role_id=..., ...)` and the tool makes the HTTP call
    with the real values. Actions: scored_candidates, nine_box, role_profile, employee, high_risk_roles,
    key_role_risk, list_plans, save_plan, approve_plan.
-2. **Static API tools that need no input:** `GET /candidates/scored/critical` (R1-R3, full detail) and
+2. **Static API tools that need no input:** `GET /candidates/scored/critical` (all critical roles, full detail) and
    `GET /candidates/scored/all` (all 49 high-risk roles, top 3 each). The agent picks its role from the result.
    Read-only: saving a plan for a specific role still needs option 1.
 
@@ -137,9 +137,12 @@ Also: Finance Controller (R3) has no ready-now successor, so it shows up in the 
 ## Organisation data
 
 100 fictional employees in 8 departments, levels L2 to L7. Every employee has `years_at_company`
-(to 4 December 2026) and `level_rank` (L7 = 7). 49 positions are high risk (more than 5 years and L5-L7);
-only R1, R2 and R3 are critical. The other 46 get role IDs R4 to R49 with a success profile
+(to 4 December 2026) and `level_rank` (L7 = 7). 49 positions are high risk (more than 5 years and L5-L7).
+A position is **critical** when its holder is at L7 and has more than 5 years at the company; this is worked out
+from the data, not a fixed list (`CRITICAL_LEVEL` and `CRITICAL_MIN_YEARS` in `api/server.py`). With today's data
+that is 8 roles: R1-R3 (formal profiles) plus R4-R8 (Heads of Marketing, Customer Success, Product, Operations
+and HR). The 46 high-risk positions beyond R1-R3 get role IDs R4 to R49 with a success profile
 generated from the holder's level and skills (candidates: same department, one or two levels below), so
-scoring, the 9-box and plans work for them too. `/roles` and `/risk` still list only R1-R3. People added beyond the original 38 are at L4 and below in Sales
+scoring, the 9-box and plans work for them too. `/roles`, `/risk` and `/candidates/scored/critical` list the critical roles. People added beyond the original 38 are at L4 and below in Sales
 Operations, Engineering and Finance (so the R1-R3 candidate pools don't change) or in five new departments,
 and the company KPI averages used for calibration are unchanged.

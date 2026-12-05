@@ -140,7 +140,7 @@ class Api(unittest.TestCase):
         self.assertEqual(self.call("/candidates")[0], 400)
         self.assertEqual(self.call("/employee?emp_id=e005")[1]["name"], "Priya Sharma")
         self.assertEqual(self.call("/employee?name=meera")[1]["emp_id"], "E006")
-        self.assertEqual(len(self.call("/risk")[1]), 3)
+        self.assertEqual(len(self.call("/risk")[1]), 8)
         grid = self.call("/ninebox?role_id=R1")[1]
         self.assertIn("Priya Sharma", next(v for k, v in grid["grid"].items() if k.startswith("9 ")))
 
@@ -150,15 +150,17 @@ class Api(unittest.TestCase):
         self.assertEqual(self.call("/ninebox", {"role_id": "Finance Controller"})[1]["role_id"], "R3")
         self.assertEqual(self.call("/profile", {"role_id": "R2"})[1]["role_id"], "R2")
         self.assertEqual(self.call("/employee", {"emp_id": "E013"})[1]["name"], "Aditya Naidu")
-        self.assertEqual(len(self.call("/risk", {})[1]), 3)
+        self.assertEqual(len(self.call("/risk", {})[1]), 8)
         self.assertEqual(self.call("/plans/list", {"role_id": "R3"})[0], 200)
         self.assertEqual(self.call("/candidates/scored", {"role_id": ""})[0], 400)
 
     def test_high_risk_roles(self):
         body = self.call("/roles/high-risk")[1]
-        self.assertEqual([r["role_id"] for r in body["roles"][:3]], ["R1", "R2", "R3"])
-        self.assertEqual(body["critical_count"], 3)
-        self.assertTrue(all(r["risk_level"] == "High" for r in body["roles"][3:]))
+        # Critical is decided by the rule: holder at L7 with more than 5 years at the company.
+        self.assertEqual([r["role_id"] for r in body["roles"] if r["risk_level"] == "Critical"], ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8"])
+        self.assertEqual(body["critical_count"], 8)
+        for r in body["roles"]:
+            self.assertEqual(r["risk_level"] == "Critical", r["level"] == "L7" and r["years_at_company"] > 5)
         self.assertTrue(all(r["years_at_company"] > 5 and r["level"] in ("L5", "L6", "L7") for r in body["roles"]))
         hr = self.call("/high-risk", {"department": "Human Resources"})[1]["roles"]
         self.assertTrue(hr and all(r["department"] == "Human Resources" for r in hr))
@@ -166,19 +168,21 @@ class Api(unittest.TestCase):
 
     def test_high_risk_roles_can_be_scored_and_planned(self):
         r4 = self.call("/roles/high-risk")[1]["roles"][3]
-        self.assertEqual((r4["role_id"], r4["risk_level"], r4["success_profile"]), ("R4", "High", "generated"))
+        self.assertEqual((r4["role_id"], r4["risk_level"], r4["success_profile"]), ("R4", "Critical", "generated"))
+        r9 = self.call("/roles/high-risk")[1]["roles"][8]
+        self.assertEqual((r9["role_id"], r9["risk_level"], r9["level"]), ("R9", "High", "L6"))
         scored = self.call("/candidates/scored", {"role_id": "R4"})[1]
         self.assertTrue(scored["shortlist"])
         status, plan = self.call("/plans", {"role_id": "R4", "development_plans": "test"})
         self.assertEqual((status, plan["role_id"], plan["departing_emp_id"]), (201, "R4", r4["holder_emp_id"]))
         self.assertTrue(plan["candidates"])
-        # The critical-role views still show only R1-R3.
-        self.assertEqual([r["role_id"] for r in self.call("/roles")[1]], ["R1", "R2", "R3"])
-        self.assertEqual(len(self.call("/risk")[1]), 3)
+        # The critical-role views list every L7 role held for more than 5 years.
+        self.assertEqual([r["role_id"] for r in self.call("/roles")[1]], ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8"])
+        self.assertEqual(len(self.call("/risk")[1]), 8)
 
     def test_static_all_roles_endpoints(self):
         crit = self.call("/candidates/scored/critical")[1]["roles"]
-        self.assertEqual([r["role_id"] for r in crit], ["R1", "R2", "R3"])
+        self.assertEqual([r["role_id"] for r in crit], ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8"])
         self.assertTrue(crit[0]["shortlist_text"].startswith("1. Priya Sharma"))
         self.assertFalse(crit[1]["needs_development"])
         every = self.call("/candidates/scored/all")[1]["roles"]
@@ -274,3 +278,13 @@ class Api(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_critical_follows_rule_not_a_fixed_list(self):
+        old = server.EMPLOYEES["E013"]["years_at_company"]
+        try:
+            server.EMPLOYEES["E013"]["years_at_company"] = 4.0   # R2 holder drops to 5 years or less
+            self.assertFalse(server._is_critical(server.EMPLOYEES["E013"]))
+        finally:
+            server.EMPLOYEES["E013"]["years_at_company"] = old
+        self.assertFalse(server._is_critical({"years_at_company": 12, "level_rank": 6}))
+        self.assertTrue(server._is_critical({"years_at_company": 5.1, "level_rank": 7}))
